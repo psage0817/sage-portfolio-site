@@ -1,0 +1,108 @@
+/* sens.css: the sens synth project page, on top of aero.css, case.css and softspot.css
+   (it borrows the notepad). The hero plays the screen recording; further down, a chord pad you can
+   play without a camera, the songs, and the real app running live in a window. */
+:root { --sens: #B09DD8; --sens-ink: #1A1620; }
+
+/* ---------- the hero: the recording ---------- */
+.sens-hero { position: relative; display: block; padding: 0; background: #0C0B10; overflow: hidden; }
+.sens-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.title-row img.panda { border-radius: 50%; box-shadow: 0 6px 16px -6px rgba(20, 18, 60, .5), 0 0 0 2px #fff; }
+.sound-btn[aria-pressed="true"] { color: #fff; background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,calc(.75*var(--gloss))) 0 36%, rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 85%, color-mix(in oklab, var(--accent) 60%, white), var(--accent) 55%, color-mix(in oklab, var(--accent) 70%, #021827)); }
+.sound-btn .ico-on { display: none; }
+.sound-btn[aria-pressed="true"] .ico-on { display: block; }
+.sound-btn[aria-pressed="true"] .ico-off { display: none; }
+
+/* ---------- overview ---------- */
+.sn-overview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center; }
+.sn-overview .memo { grid-column: auto; grid-row: auto; margin: 0; transform: none; }
+.sn-overview .np-paper p:last-child { margin-bottom: 0; }
+
+/* ---------- how you play: three windows ---------- */
+.sn-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; align-items: start; }
+.sn-how .viewer { margin: 0; }
+.sn-how .screen { aspect-ratio: 1280 / 730; height: auto; }
+.sn-how .screen img, .sn-how .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sn-card { padding: 12px 16px 16px; color: var(--ink-on-chrome); }
+.sn-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.sn-card .sn-h-next { margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.sn-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.sn-card ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.sn-card li { padding: 6px 0; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.sn-card li b { color: var(--ink); font-weight: 500; }
+/* the ASL hand drawings from the app, as masks, so they take any colour */
+.hand { display: block; width: var(--hs, 40px); height: var(--hs, 40px); background: currentColor; -webkit-mask: var(--hand) center / contain no-repeat; mask: var(--hand) center / contain no-repeat; }
+/* the url sits here, not in the page, so it resolves from this stylesheet */
+.h-S { --hand: url(../img/sens/hands/S.svg); } .h-V { --hand: url(../img/sens/hands/V.svg); } .h-W { --hand: url(../img/sens/hands/W.svg); }
+.h-A { --hand: url(../img/sens/hands/A.svg); }
+.h-B { --hand: url(../img/sens/hands/B.svg); }
+.h-C { --hand: url(../img/sens/hands/C.svg); }
+.h-D { --hand: url(../img/sens/hands/D.svg); }
+.h-E { --hand: url(../img/sens/hands/E.svg); }
+.h-F { --hand: url(../img/sens/hands/F.svg); }
+.h-G { --hand: url(../img/sens/hands/G.svg); }
+.hand-row { display: flex; gap: 6px; margin-top: 10px; color: var(--ink); }
+.hand-row span { display: grid; justify-items: center; gap: 2px; font-size: 11.5px; font-weight: 600; }
+.hand-row .hand { --hs: 30px; }
+
+/* ---------- try a chord ---------- */
+.pad { margin-top: 36px; }
+.pad-screen { height: auto; display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 0; background: var(--sens); color: var(--sens-ink); }
+.pad-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 22px 20px; background: var(--sens-ink); }
+.pad-key { display: grid; justify-items: center; gap: 8px; padding: 14px 4px 10px; border: 0; border-radius: 12px; cursor: pointer; color: #E9DEFF; background: rgba(255,255,255,.04); font: 600 18px/1 var(--sans); transition: background-color .15s ease, transform .12s var(--ease-out); }
+.pad-key .hand { --hs: clamp(34px, 5vw, 64px); }
+@media (hover: hover) and (pointer: fine) { .pad-key:hover { background: rgba(255,255,255,.1); } }
+.pad-key:active, .pad-key.on { transform: scale(.96); background: rgba(233, 222, 255, .22); }
+.pad-key:focus-visible { outline: 2px solid #E9DEFF; outline-offset: 2px; }
+.pad-out { display: grid; align-content: center; justify-items: center; gap: 4px; padding: 18px; text-align: center; }
+.pad-chord { font: 700 clamp(56px, 6vw, 84px)/1 var(--sans); letter-spacing: -.03em; min-height: 1em; }
+.pad-notes { font-size: 13.5px; opacity: .75; min-height: 1.3em; }
+.pad-hint { font-size: 13px; opacity: .7; }
+.pad-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 12px 16px 14px; color: var(--ink-on-chrome); font-size: 13.5px; }
+.pad-bar .seg button { padding: 7px 12px; font-size: 13.5px; }
+
+/* ---------- the songs: a setlist in a notepad ---------- */
+.setlist { margin-top: 36px; }
+.setlist .titlebar .sm-note { color: var(--ink-2); font-size: 12.5px; padding-right: 6px; }
+.setlist .np-paper { max-height: 560px; overflow: auto; overscroll-behavior: contain; }
+.setlist .set-head { margin: 22px 0 6px; color: var(--accent-ink); font-size: 15px; font-weight: 500; }
+.setlist .set-head:first-child { margin-top: 0; }
+.set { margin: 0; padding-left: 2.2em; }
+.set li { padding: 5px 0; color: var(--paper-2); font-variant-numeric: tabular-nums; }
+.set li::marker { color: var(--paper-2); }
+.set b { font-weight: 500; color: var(--paper-ink); }
+.set span { display: block; font-size: 14px; color: var(--paper-2); }
+.set li.mine b::after { content: "my arrangement"; margin-left: 8px; padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; vertical-align: 2px; color: var(--accent-ink); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+
+/* ---------- the easter egg: the photo, and a few texts beside it ---------- */
+.sn-extra { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; margin-top: 40px; align-items: center; }
+.sn-extra .viewer { margin: 0; }
+.sn-extra .screen { aspect-ratio: 1280 / 730; height: auto; }
+.sn-extra .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chat.egg { margin: 0; }
+.chat.egg .bubble { max-width: 100%; }
+
+/* the chord pad's chord types, each with the app's handshape */
+.kinds button { display: inline-flex; align-items: center; gap: 6px; }
+.kinds .hand { --hs: 18px; }
+.pad-key { touch-action: none; -webkit-user-select: none; user-select: none; }
+
+/* ---------- try it live ---------- */
+.live { margin-top: 36px; }
+.live-screen { height: auto; aspect-ratio: 16 / 10; max-height: 78vh; width: auto; background: var(--sens); }
+.live-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--sens); }
+.live-off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: var(--sens-ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.04)), var(--sens); transition: opacity .3s ease; }
+.live-off img { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 10px 24px -10px rgba(20, 10, 40, .5); }
+.live-off h3 { margin: 4px 0 0; font: 600 clamp(22px, 2.4vw, 32px)/1.15 var(--sans); letter-spacing: -.02em; }
+.live-off p { margin: 0; max-width: 36ch; font-size: 15px; line-height: 1.5; opacity: .8; }
+.live-off .orb.big { --s: 64px; }
+.live.on .live-off { opacity: 0; pointer-events: none; }
+.live .statusbar .sep { flex: 1; }
+
+@media (max-width: 900px) {
+  .sn-overview, .sn-how, .sn-extra { grid-template-columns: 1fr; }
+  .pad-screen { grid-template-columns: 1fr; }
+  .pad-out { order: -1; padding: 16px 12px 6px; }
+  .pad-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px; }
+  .live-screen { aspect-ratio: 3 / 4; }
+}

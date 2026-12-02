@@ -338,6 +338,20 @@ button { font: inherit; color: inherit; }
 }
 .projects > .proj:nth-child(even) .mini { grid-column: 5 / 13; }
 .projects > .proj:nth-child(even) .memo { grid-column: 1 / 6; margin-left: 0; margin-right: calc(var(--ov) * -1 + 48px); }
+/* experiments: side projects, as smaller cards in a grid, the note tucked under each player */
+.experiments { margin-top: clamp(72px, 9vw, 128px); }
+.experiments[hidden] { display: none; }
+.exp-label { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.exp-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 420px)); gap: 40px 28px; align-items: start; }
+.exp-card { display: flex; flex-direction: column; align-items: stretch; }
+.exp-card .mini { padding-bottom: 10px; }
+.exp-card .mini-screen { aspect-ratio: 16 / 10; border-radius: 4px; background: #0C0B10; }
+.exp-card .mini-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exp-card .memo { margin: calc(var(--ov) * -.6) 16px 0; transform: none; }
+.exp-card .memo h3 { font-size: 22px; }
+.exp-card .memo p { font-size: 15px; }
+.exp-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .soon-row { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 28px; align-items: start; }
 .soon-row .proj { display: flex; flex-direction: column; align-items: stretch; }
 .soon-row .mini { padding-bottom: 10px; }
