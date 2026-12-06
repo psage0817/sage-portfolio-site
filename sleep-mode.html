@@ -66,19 +66,18 @@
 <div class="case-layout wrap">
 <aside class="side" data-title="sleep mode" data-sub="design extra" aria-label="Project sections"></aside>
 <main class="case">
-  <section class="sec" id="s-live" data-name="try it live" data-icon="view" aria-labelledby="h-live">
+  <section class="sec" id="s-live" data-name="try it here" data-icon="view" aria-labelledby="h-live">
     <div class="col">
       <h2 id="h-live">try it here!</h2>
-      <p>the real thing, right here. on a phone, turn it on its side; added to your home screen, it opens full screen like an app.</p>
+      <p>the time is set to 8:29 am. the alarm will go off in 1 minute.</p>
     </div>
-    <!-- the app, in an iPhone 17 on its side -->
+    <!-- the app, in an iPhone 17 on its side: it loads as you scroll near it, with the icon showing until it’s ready -->
     <div class="live" data-live>
       <div class="iphone">
         <span class="ip-btn ip-b1" aria-hidden="true"></span><span class="ip-btn ip-b2" aria-hidden="true"></span>
         <div class="ip-screen live-screen">
-          <div class="live-off">
+          <div class="live-off" aria-hidden="true">
             <img src="img/wake/icon.webp" alt="" width="192" height="192">
-            <button class="orb big" type="button" data-live-on aria-label="Switch on Sleep Mode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           </div>
           <span class="ip-island" aria-hidden="true"></span>
         </div>
@@ -86,7 +85,6 @@
       <div class="live-links">
         <a class="text-btn" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">open it in a new tab ↗</a>
         <button class="text-btn" type="button" data-live-fs>full screen</button>
-        <button class="text-btn" type="button" data-live-off hidden>switch off</button>
       </div>
     </div>
   </section>
@@ -220,7 +218,7 @@
     <button class="orb" type="button" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
     <button class="orb" type="button" data-step="1" aria-label="Next part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
   </div>
-  <div class="info"><span><b class="chapter" data-chapter>try it live</b></span><span class="pl-bar dock-bar" aria-hidden="true"><i data-progress></i></span></div>
+  <div class="info"><span><b class="chapter" data-chapter>try it here</b></span><span class="pl-bar dock-bar" aria-hidden="true"><i data-progress></i></span></div>
   <span class="count" data-count>1 / 6</span>
 </div>
 
@@ -237,7 +235,7 @@
       'sep',
       { label: 'all work', icon: 'folder', href: 'index.html#work' } ] },
     { label: 'this project', key: 's', icon: 'doc', sub: [
-      { label: 'try it live', icon: 'view', href: '#s-live' },
+      { label: 'try it here', icon: 'view', href: '#s-live' },
       { label: 'overview', icon: 'doc', href: '#s-intro' },
       { label: 'the water clock', icon: 'clock', href: '#s-clock' },
       { label: 'sleep and wake', icon: 'star', href: '#s-design' },

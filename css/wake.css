@@ -22,7 +22,6 @@
 .live-off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.2cqw; padding: 3cqw; text-align: center; color: #EEF2FA;
   background: radial-gradient(70% 90% at 50% 110%, rgba(140, 170, 220, .25), transparent 60%), linear-gradient(180deg, #0B1220, #16233A); transition: opacity .3s ease; }
 .live-off img { width: 6.5cqw; height: 6.5cqw; border-radius: 22%; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); }
-.live-off .orb.big { --s: max(40px, 6cqw); }
 .live.on .live-off { opacity: 0; pointer-events: none; }
 .live-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; }
 .live-links a.text-btn { text-decoration: none; }
