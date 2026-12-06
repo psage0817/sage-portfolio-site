@@ -1,6 +1,6 @@
 /* wake.js: the sleep mode project page.
    - the hero: play, pause, restart and seek the demo (it loops, muted)
-   - try it live: the real app loads into the iPhone only when someone switches it on */
+   - try it live: the real app loads into the iPhone as you scroll near it */
 (function () {
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,23 +31,29 @@
     sync();
   }
 
-  /* ---------- try it live ---------- */
+  /* ---------- try it live ----------
+     the real app loads on its own once you scroll near it, so it's already running when you get there.
+     The icon covers the screen until the app has loaded (or for a few seconds at most). */
   var live = document.querySelector('[data-live]');
   if (live) {
     var LIVE = 'https://psage0817.github.io/wakeup/';
-    var offBtn = live.querySelector('[data-live-off]');
-    live.querySelector('[data-live-on]').addEventListener('click', function () {
-      if (live.classList.contains('on')) return;
+    var load = function () {
+      if (live.querySelector('iframe')) return;
       var f = document.createElement('iframe');
       f.src = LIVE; f.title = 'Sleep Mode, running live';
       f.allow = 'autoplay; fullscreen';
-      live.querySelector('.live-screen').appendChild(f);
-      live.classList.add('on'); offBtn.hidden = false;
-    });
-    offBtn.addEventListener('click', function () {
-      var f = live.querySelector('iframe'); if (f) f.remove();   // removing it stops the rain sound too
-      live.classList.remove('on'); offBtn.hidden = true;
-    });
+      var show = function () { live.classList.add('on'); };
+      f.addEventListener('load', function () { setTimeout(show, 400); });
+      setTimeout(show, 6000);
+      var scr = live.querySelector('.live-screen');
+      scr.insertBefore(f, scr.firstChild);
+    };
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { load(); seen.disconnect(); }
+      }, { rootMargin: '400px 0px' });
+      seen.observe(live);
+    } else load();
     live.querySelector('[data-live-fs]').addEventListener('click', function () {
       var el = live.querySelector('.live-screen');
       try { (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(function () { window.open(LIVE, '_blank', 'noopener'); }); } catch (e) { window.open(LIVE, '_blank', 'noopener'); }
