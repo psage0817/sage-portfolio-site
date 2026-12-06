@@ -55,7 +55,7 @@
           </div>
           <div class="hero-copy">
             <div class="title-row"><h1>sleep mode</h1><img class="app-icon" src="img/wake/icon.webp" alt="The Sleep Mode app icon: a crescent moon on navy" width="192" height="192"></div>
-            <p class="sub">a redesign of ios standby that wakes you gently, inspired by the korean water clock</p>
+            <p class="sub">a redesign of the ios standby mode that wakes you gently, inspired by the korean water clock</p>
           </div>
         </div>
       </div>
@@ -68,7 +68,7 @@
 <main class="case">
   <section class="sec" id="s-live" data-name="try it live" data-icon="view" aria-labelledby="h-live">
     <div class="col">
-      <h2 id="h-live">try it live</h2>
+      <h2 id="h-live">try it here!</h2>
       <p>the real thing, right here. on a phone, turn it on its side; added to your home screen, it opens full screen like an app.</p>
     </div>
     <!-- the app, in an iPhone 17 on its side -->
@@ -97,12 +97,11 @@
         <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">brief.txt · s.park notepad</span></div>
         <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
         <div class="np-paper">
-          <p class="np-big">a standby screen that tells you a new part of the day has started with sound, the way the korean water clock told a whole city when to wake.</p>
-          <p>this was my final for visual principles of the screen: redesign ios standby around a form of timekeeping we studied in class. i chose the korean water clock, which let people know the time of day with sounds, before there were clocks with numbers.</p>
-          <p>i set it in sleep mode, which i use on my own phone. i like that it blocks out everything except my morning alarm. so this one rains through the night, then wakes you gently, but properly, without startling you.</p>
+          <p class="np-big">how can we enhance the experience of an existing ios feature?</p>
+          <p>if you charge your phone horizontally (the way it’s originally meant to be charged), your phone will enter standby mode. currently, it’s very passive and has the simple function of acting as a clock. ios also has a sleep mode that automatically turns on at set times if the user decides to set it up. it shuts down the entire phone at night, blocking out any alarms except for the one you set in the morning to wake you up.</p>
         </div>
       </div>
-      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div><div class="memo-body"><h2 class="memo-h">sleep mode</h2><dl><dt>what</dt><dd>iOS StandBy redesign</dd><dt>for</dt><dd>Visual Principles of the Screen, final</dd><dt>my role</dt><dd>everything, solo</dd><dt>made with</dt><dd>Figma, Claude Code</dd><dt>runs on</dt><dd>WebGL rain, Web Audio</dd><dt>year</dt><dd>2026</dd></dl><a class="try-link" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sleep mode in a new tab)</span></a></div></div>
+      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div><div class="memo-body"><h2 class="memo-h">sleep mode</h2><dl><dt>what</dt><dd>iOS StandBy redesign</dd><dt>for</dt><dd>Visual Principles of the Screen, final</dd><dt>my role</dt><dd>solo project</dd><dt>made with</dt><dd>Figma, Claude Code</dd><dt>runs on</dt><dd>WebGL rain, Web Audio</dd><dt>year</dt><dd>2026</dd></dl><a class="try-link" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sleep mode in a new tab)</span></a></div></div>
     </div>
   </section>
 
@@ -125,9 +124,9 @@
   <section class="sec" id="s-design" data-name="sleep and wake" data-icon="star" aria-labelledby="h-design">
     <div class="col">
       <h2 id="h-design">sleep and wake</h2>
-      <p>if you charge your phone on its side, the way it’s meant to be charged, it goes into standby mode. right now that’s pretty passive: it’s mostly just a clock. ios also has a sleep mode that turns on at set times and blocks out everything at night except the alarm you set to wake up.</p>
-      <p>for my visual principles of the screen final, i combined the two: what if standby mode was what you saw during sleep mode? my main goal was to make it as ambient and calming as possible, so i added rain. each raindrop is rendered with webgl shaders in javascript and has its own movement and behavior, paired with rain audio you can switch on or off.</p>
-      <p>when it’s time to wake up, sleep mode turns off and standby shifts into a sunrise alarm clock.</p>
+      <p>what if standby mode was what you saw during sleep mode?</p>
+      <p>my main goal with my standby mode was to make the user as relaxed as possible when the phone enters sleep mode by incorporating ambience and atmospheric properties. to achieve this, i chose to use rain as a main element of the background. each raindrop is rendered with webgl shaders in javascript and has its own movement and behavior, paired with rain audio you can switch on or off.</p>
+      <p>when it’s time to wake up, sleep mode turns off and standby shifts into a sunrise alarm clock. the sound of this alarm clock was designed to wake the user up while being minimally confusing and disruptive. i also designed ‘snooze mode’ and ‘wake up now’ options to allow for moments where the user might want to go back to sleep and moments where the user might wake up earlier than their set alarm. if the user chooses to wake up earlier than their set time, the alarm sound is quieter since the morning mode no longer has to wake the user up at that point.</p>
     </div>
   </section>
 
@@ -136,7 +135,7 @@
       <h2 id="h-next">what’s next</h2>
     </div>
     <div class="wk-next">
-      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>where it could go</div><div class="memo-body"><p class="memo-lead">i can see this as its own app. if i took it further, it would be the start of a sleep app.</p><p>[what it might do: for example sounds for other parts of the day, or a sleep history]</p></div></div>
+      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>where it could go</div><div class="memo-body"><p class="memo-lead">integration with the home app</p><p>apple has a home app that allows users to control home functions (like the lights) remotely through their phone. i see this feature being integrated into this feature. i am currently working on connecting my standby mode to the lights in my home, so that the lights in a room can turn on as the sleep mode transitions into wake mode.</p></div></div>
     </div>
   </section>
 
