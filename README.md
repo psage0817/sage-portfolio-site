@@ -8,10 +8,11 @@ The site is built around an old desktop media player. Every page is a window, th
 
 | Page | What's on it |
 | --- | --- |
-| `index.html` | The home window, selected work, contact |
+| `index.html` | The home window, selected work, design extras, contact |
 | `invetty.html` | invetty, an app for event guests to share dietary needs privately (case study) |
 | `softspot.html` | softspot, a pet journal made at the WashUX Designathon (case study) |
 | `strike.html` | Strike Magazine STL, issues 10 to 12 and social graphics |
+| `sleep-mode.html` | sleep mode, a redesign of iOS StandBy inspired by the Korean water clock (design extra), with the real app running in an iPhone frame |
 | `about.html` | About me, experience and education, photos, fine arts |
 
 ## Running it locally
@@ -26,17 +27,18 @@ Then open http://localhost:8000.
 
 ## How it's organised
 
-`css/aero.css` and the shared scripts (`startmenu.js`, `aero.js`, `player.js`) are used on every page, and `sayhi.js` on every page with the drawing window. Most pages also have their own stylesheet and script, for example `strike.html` uses `css/strike.css` and `js/strike.js`, and the home page uses `js/home.js`. The two case studies share `css/case.css` and `js/case.js`. `css/site.css` is left over from an older version and isn't used.
+`css/aero.css` and the shared scripts (`startmenu.js`, `aero.js`, `player.js`) are used on every page, and `sayhi.js` on every page with the drawing window. Most pages also have their own stylesheet and script, for example `strike.html` uses `css/strike.css` and `js/strike.js`, and the home page uses `js/home.js`. The case studies and `sleep-mode.html` share `css/case.css` and `js/case.js`. `css/site.css` is left over from an older version and isn't used.
 
 ```
-css/       aero.css (shared), case.css, softspot.css, strike.css, about.css
+css/       aero.css (shared), case.css, softspot.css, strike.css, about.css, wake.css (sleep mode)
 js/        shared: startmenu, aero, player, sayhi (the drawing window)
            home: glass (the window view), sky, home
            case studies: case, invetty, softspot
+           sleep mode: wake
            strike: strike, social
            about: about, etc, minidesk
 img/       images for each page, in folders by page
-video/     screen recordings for the case studies
+video/     screen recordings for the case studies and sleep mode
 fonts/     the handwriting font
 ```
 
@@ -48,9 +50,11 @@ fonts/     the handwriting font
 
 **Playlist.** The Spotify playlist link, its name and the song count are at the top of `js/player.js`.
 
-**Home.** The rotating words under the headline are the `WORDS` lists in `js/home.js`. To add a project to the work section, copy one of the `<article class="proj">` blocks in `index.html`.
+**Home.** The rotating words under the headline are the `WORDS` lists in `js/home.js`. To add a project to the work section, copy one of the `<article class="proj">` blocks in `index.html`. Design extras are the smaller `<article class="proj exp-card">` blocks under them; copy one to add another.
 
 **Case studies.** Each `<section class="sec">` sets its name and icon in the side menu with `data-name` and `data-icon`.
+
+**Sleep mode.** The live app's address is `LIVE` in `js/wake.js` (and the links in `sleep-mode.html`). The hero video is `video/wake-room.mp4`, and the home card's clip is `video/room-loop.mp4`.
 
 **Strike.** Story names and page numbers for each issue are in the `ISSUES` list at the top of `js/strike.js`. In `strike.html`, `data-pages` on an issue limits it to certain spreads, for example `data-pages="10-25,44-47"`. The look of the page flips is set by the `set` line in `js/strike.js`.
 

@@ -123,6 +123,7 @@
         <button type="button" data-filter="all" aria-pressed="true">all</button>
         <button type="button" data-filter="ux" aria-pressed="false">ux design</button>
         <button type="button" data-filter="brand" aria-pressed="false">brand + editorial</button>
+        <button type="button" data-filter="extra" aria-pressed="false">design extras</button>
       </div>
     </div>
 
@@ -177,6 +178,28 @@
           </div>
         </div>
       </article>
+    </div>
+
+    <!-- design extras: smaller cards for web projects outside the case studies. Copy an <article class="proj exp-card"> to add one. -->
+    <div class="experiments" data-experiments>
+      <div class="work-head exp-head"><h2 class="exp-title">design extras</h2></div>
+      <div class="exp-grid">
+        <article class="proj exp-card" data-cat="extra" style="--led: #8FA8E0">
+          <a class="mini chrome" href="sleep-mode.html" tabindex="-1" aria-hidden="true">
+            <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">sleep mode · s.park media player</span></div>
+            <div class="mini-screen"><video data-exp-loop src="video/room-loop.mp4" poster="img/wake/room-loop.webp" muted loop playsinline preload="none"></video></div>
+          </a>
+          <div class="memo">
+            <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>design extras</div>
+            <div class="memo-body">
+              <h3>sleep mode</h3>
+              <p>a redesign of ios standby that wakes you gently, inspired by the korean water clock</p>
+              <dl><dt>for</dt><dd>Visual Principles of the Screen, final</dd><dt>year</dt><dd>2026</dd><dt>tools</dt><dd>Figma, Claude Code</dd></dl>
+              <div class="exp-links"><a class="read" href="sleep-mode.html">see the project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="try-link" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sleep mode in a new tab)</span></a></div>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -254,6 +277,7 @@
       { label: 'invetty', icon: 'img:img/invetty-logo.webp', href: 'invetty.html', note: 'case study' },
       { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
       { label: 'strike magazine stl', icon: 'img:img/strike/social/avatar.webp', href: 'strike.html', note: 'issues' },
+      { label: 'sleep mode', icon: 'img:img/wake/icon.webp', href: 'sleep-mode.html', note: 'design extra' },
       'sep',
       { label: 'all work', icon: 'folder', href: '#work' } ] },
     { label: 'about', key: 'a', icon: 'person', href: 'about.html' },

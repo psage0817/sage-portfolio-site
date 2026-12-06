@@ -338,6 +338,25 @@ button { font: inherit; color: inherit; }
 }
 .projects > .proj:nth-child(even) .mini { grid-column: 5 / 13; }
 .projects > .proj:nth-child(even) .memo { grid-column: 1 / 6; margin-left: 0; margin-right: calc(var(--ov) * -1 + 48px); }
+/* design extras: smaller cards in a grid, the note tucked under each player; the heading is set like "selected work" */
+.experiments { margin-top: clamp(72px, 9vw, 128px); }
+.experiments[hidden] { display: none; }
+.exp-head { margin-bottom: 40px; }
+.exp-title { margin: 0; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(32px, 3.6vw, 52px); letter-spacing: -.02em; line-height: 1; }
+.exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 420px)); gap: 40px 28px; align-items: start; }
+.exp-card { display: flex; flex-direction: column; align-items: stretch; }
+.exp-card .mini { padding-bottom: 10px; }
+.exp-card .mini-screen { aspect-ratio: 16 / 10; border-radius: 4px; background: #0C0B10; }
+.exp-card .mini-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exp-card .memo { margin: calc(var(--ov) * -.6) 16px 0; transform: none; }
+.exp-card .memo h3 { font-size: 22px; }
+.exp-card .memo p { font-size: 15px; }
+.exp-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 14px; }
+.exp-links .read { margin-top: 0; }
+/* try it out: plain underlined text, with a taller hit area than it looks */
+.try-link { display: inline-block; padding: 10px 0; font-size: 14.5px; font-weight: 500; color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; touch-action: manipulation; }
+@media (hover: hover) and (pointer: fine) { .try-link:hover { text-decoration-thickness: 2px; } }
+.exp-links .try-link { padding: 0; }
 .soon-row { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 28px; align-items: start; }
 .soon-row .proj { display: flex; flex-direction: column; align-items: stretch; }
 .soon-row .mini { padding-bottom: 10px; }

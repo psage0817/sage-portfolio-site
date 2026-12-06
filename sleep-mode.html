@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sleep mode</title>
+<meta name="description" content="sleep mode: a redesign of iOS StandBy, inspired by the Korean water clock. Rain on the glass while you sleep, then a gentle wake up. A final for Visual Principles of the Screen, by Sage Park.">
+<script>
+  // Apple devices get SF Pro, their system font; everything else gets Satoshi
+  try { if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || /iPhone|iPad|Macintosh/.test(navigator.userAgent)) document.documentElement.classList.add('apple'); } catch (e) {}
+</script>
+<script>
+  // day or night: what the window on the home page showed in the last few hours, otherwise this device's clock
+  (function () {
+    var th = null;
+    try { var o = JSON.parse(localStorage.getItem('sp-theme')); if (o && Date.now() - o.t < 6 * 3600e3) th = o.v; } catch (e) {}
+    if (!th) { var h = new Date().getHours(); th = h >= 19 || h < 6 ? 'night' : 'day'; }
+    document.documentElement.setAttribute('data-theme', th);
+  })();
+</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<!-- Satoshi, from Fontshare (free for personal and commercial use) -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="stylesheet" href="css/softspot.css">
+<link rel="stylesheet" href="css/wake.css">
+<!-- Vercel Web Analytics -->
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body>
+
+<div class="desk" id="top">
+  <div class="wrap">
+    <section class="case-player chrome" aria-label="sleep mode">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">sleep mode · s.park media player</span></div>
+      <div class="menubar">
+        <nav aria-label="Main"><a href="index.html#work">work</a><a href="about.html">about</a><a href="#contact">contact</a></nav>
+        <a class="back" href="index.html#work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>all work</a>
+      </div>
+      <!-- the demo: sleep mode on an iPhone in a dark room, waking up at 8:30 -->
+      <div class="screen case-screen wk-hero">
+        <video data-hero-video src="video/wake-room.mp4" poster="img/wake/room-poster.webp" muted loop playsinline preload="metadata" aria-label="An iPhone 17 on its side in a dark room, running Sleep Mode: at 8:30 the rain on the window fades into a sunrise and a rainbow arc rises behind the time, and the light on the floor turns warm"></video>
+      </div>
+      <div class="transport">
+        <div class="seek">
+          <span class="lbl" data-cur>0:00</span>
+          <input class="range" type="range" min="0" max="1000" step="1" value="0" data-vseek aria-label="Seek the demo">
+          <span class="lbl" data-dur>0:15</span>
+        </div>
+        <div class="deck">
+          <div class="btns">
+            <button class="orb" type="button" data-vrestart aria-label="Play the demo from the start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+            <button class="orb big" type="button" data-vplay aria-pressed="false" aria-label="Play or pause the demo"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          </div>
+          <div class="hero-copy">
+            <div class="title-row"><h1>sleep mode</h1><img class="app-icon" src="img/wake/icon.webp" alt="The Sleep Mode app icon: a crescent moon on navy" width="192" height="192"></div>
+            <p class="sub">a redesign of ios standby that wakes you gently, inspired by the korean water clock</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="case-layout wrap">
+<aside class="side" data-title="sleep mode" data-sub="design extra" aria-label="Project sections"></aside>
+<main class="case">
+  <section class="sec" id="s-live" data-name="try it live" data-icon="view" aria-labelledby="h-live">
+    <div class="col">
+      <h2 id="h-live">try it live</h2>
+      <p>the real thing, right here. on a phone, turn it on its side; added to your home screen, it opens full screen like an app.</p>
+    </div>
+    <!-- the app, in an iPhone 17 on its side -->
+    <div class="live" data-live>
+      <div class="iphone">
+        <span class="ip-btn ip-b1" aria-hidden="true"></span><span class="ip-btn ip-b2" aria-hidden="true"></span>
+        <div class="ip-screen live-screen">
+          <div class="live-off">
+            <img src="img/wake/icon.webp" alt="" width="192" height="192">
+            <button class="orb big" type="button" data-live-on aria-label="Switch on Sleep Mode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <span class="ip-island" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="live-links">
+        <a class="text-btn" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">open it in a new tab ↗</a>
+        <button class="text-btn" type="button" data-live-fs>full screen</button>
+        <button class="text-btn" type="button" data-live-off hidden>switch off</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-intro" data-name="overview" data-icon="doc" aria-label="Overview">
+    <div class="wk-overview">
+      <div class="notepad chrome">
+        <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">brief.txt · s.park notepad</span></div>
+        <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+        <div class="np-paper">
+          <p class="np-big">a standby screen that tells you a new part of the day has started with sound, the way the korean water clock told a whole city when to wake.</p>
+          <p>this was my final for visual principles of the screen: redesign ios standby around a form of timekeeping we studied in class. i chose the korean water clock, which let people know the time of day with sounds, before there were clocks with numbers.</p>
+          <p>i set it in sleep mode, which i use on my own phone. i like that it blocks out everything except my morning alarm. so this one rains through the night, then wakes you gently, but properly, without startling you.</p>
+        </div>
+      </div>
+      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div><div class="memo-body"><h2 class="memo-h">sleep mode</h2><dl><dt>what</dt><dd>iOS StandBy redesign</dd><dt>for</dt><dd>Visual Principles of the Screen, final</dd><dt>my role</dt><dd>everything, solo</dd><dt>made with</dt><dd>Figma, Claude Code</dd><dt>runs on</dt><dd>WebGL rain, Web Audio</dd><dt>year</dt><dd>2026</dd></dl><a class="try-link" href="https://psage0817.github.io/wakeup/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sleep mode in a new tab)</span></a></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-clock" data-name="the water clock" data-icon="clock" aria-labelledby="h-clock">
+    <div class="col">
+      <h2 id="h-clock">the water clock</h2>
+      <p>the project started with research: the class asked us to study a way people kept time before modern clocks, and let it shape the redesign. i chose the korean water clock.</p>
+      <p>the borugak jagyeongnu was built in 1434 by the engineer jang yeong-sil, under king sejong, to give the joseon dynasty one standard time, without human error.</p>
+    </div>
+    <div class="wk-clock">
+      <ol class="tl">
+        <li><b>1434</b><span>jang yeong-sil builds the jagyeongnu for king sejong</span></li>
+        <li><b>1536</b><span>an improved version is made, and it’s the one that survives</span></li>
+        <li><b>today</b><span>it’s south korea’s national treasure no. 229</span></li>
+      </ol>
+      <div class="memo wk-clock-note"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>how it worked</div><div class="memo-body"><ul><li><b>it struck by itself:</b> floating rods, levers and metal balls set off drums, gongs and bells.</li><li><b>every hour sounded different,</b> so people could tell the time by ear.</li><li><b>it told everyone when to wake, work and rest,</b> and when the palace gates opened and closed.</li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-design" data-name="sleep and wake" data-icon="star" aria-labelledby="h-design">
+    <div class="col">
+      <h2 id="h-design">sleep and wake</h2>
+      <p>if you charge your phone on its side, the way it’s meant to be charged, it goes into standby mode. right now that’s pretty passive: it’s mostly just a clock. ios also has a sleep mode that turns on at set times and blocks out everything at night except the alarm you set to wake up.</p>
+      <p>for my visual principles of the screen final, i combined the two: what if standby mode was what you saw during sleep mode? my main goal was to make it as ambient and calming as possible, so i added rain. each raindrop is rendered with webgl shaders in javascript and has its own movement and behavior, paired with rain audio you can switch on or off.</p>
+      <p>when it’s time to wake up, sleep mode turns off and standby shifts into a sunrise alarm clock.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s-next" data-name="what’s next" data-icon="bulb" aria-labelledby="h-next">
+    <div class="col">
+      <h2 id="h-next">what’s next</h2>
+    </div>
+    <div class="wk-next">
+      <div class="memo"><div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>where it could go</div><div class="memo-body"><p class="memo-lead">i can see this as its own app. if i took it further, it would be the start of a sleep app.</p><p>[what it might do: for example sounds for other parts of the day, or a sleep history]</p></div></div>
+    </div>
+  </section>
+
+  <!-- up next -->
+  <a class="upnext chrome" href="invetty.html">
+    <span class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">up next · s.park media player</span></span>
+    <span class="upnext-bar">
+      <span class="orb big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <img src="img/invetty-logo.webp" alt="" width="120" height="120">
+      <span class="upnext-t"><b>invetty</b><span>ux design, case study</span></span>
+      <span class="back">read the case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+</main>
+</div>
+
+  <section class="lobby wrap" id="contact" aria-labelledby="hi-title">
+    <h2 class="sr-only" id="hi-title">let’s say hi</h2>
+    <div class="hi-grid">
+      <!-- a paint window: "let's say hi" is written on in my handwriting, then anyone can draw on it -->
+      <div class="paint chrome" data-paint>
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">untitled · s.park paint</span></div>
+        <div class="paint-body">
+          <div class="tools" role="toolbar" aria-label="Drawing tools"><button class="tool" type="button" data-tool="pencil" aria-pressed="true" aria-label="pencil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#F7C64A" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#F1D9B5" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l.5-1.9 1.4 1.4z" fill="#2B2B2B"/><path d="M14.4 6.2l3.4 3.4" stroke="#E07B8A" stroke-width="2.4"/></svg></button><button class="tool" type="button" data-tool="brush" aria-pressed="false" aria-label="brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 10.5 20 4a1.4 1.4 0 0 1 2 2l-6.5 6.5z" fill="#B07A45" stroke="#6E4520" stroke-width=".8"/><path d="M12.6 11.4l2 2-1.2 1.2-2-2z" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><path d="M11.2 12.8l2 2c-.6 2.9-2.8 5-6.9 5.4-.8.1-1.6-.3-1.3-.9 1.3-2.4 1.1-5.1 6.2-6.5z" fill="#1F3A93" stroke="#14275F" stroke-width=".7"/></svg></button><button class="tool" type="button" data-tool="spray" aria-pressed="false" aria-label="spray"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="9" width="8" height="12.5" rx="2" fill="#E0412F" stroke="#8E2117" stroke-width=".8"/><rect x="7.6" y="6" width="4.8" height="3.4" rx=".8" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><rect x="6.6" y="12" width="6.8" height="4" fill="#fff" opacity=".85"/><g fill="#1F3A93"><circle cx="17" cy="5" r=".9"/><circle cx="19.5" cy="7" r=".9"/><circle cx="18" cy="9" r=".9"/><circle cx="20.5" cy="4" r=".7"/><circle cx="21" cy="9.6" r=".7"/></g></svg></button><button class="tool" type="button" data-tool="eraser" aria-pressed="false" aria-label="eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 15.4 13 6a1.8 1.8 0 0 1 2.5 0l4.4 4.4a1.8 1.8 0 0 1 0 2.5L12.8 20H8.2z" fill="#F5A9BE" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M3.6 15.4 8.2 20h4.6l2.1-2.1-6.6-6.6z" fill="#F2F4F7" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M8 20h12" stroke="#7C8088" stroke-width="1" stroke-linecap="round"/></svg></button><span class="gap" aria-hidden="true"></span><button class="tool" type="button" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H15a5 5 0 0 1 0 10h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 3.5 5.8 7l3.7 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tool" type="button" data-act="clear" aria-label="Clear the canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="#fff" stroke="#5E7C98" stroke-width=".9"/><path d="M14 3.5v4h4" fill="#E3EAF1" stroke="#5E7C98" stroke-width=".9" stroke-linejoin="round"/><path d="m9 12 5 5m0-5-5 5" stroke="#E0412F" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+          <div class="paper"><canvas aria-label="A drawing canvas with “let’s say hi” handwritten on it. Draw on it with your mouse or finger."></canvas></div>
+        </div>
+        <div class="palette" role="group" aria-label="Colours"><span class="cur" aria-hidden="true"><i></i></span><div class="swatches-row"><button class="sw" type="button" data-c="#1A1A1A" aria-label="black" aria-pressed="false"></button><button class="sw" type="button" data-c="#1F3A93" aria-label="ink blue" aria-pressed="true"></button><button class="sw" type="button" data-c="#1A9FDB" aria-label="sky blue" aria-pressed="false"></button><button class="sw" type="button" data-c="#5DB83D" aria-label="green" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFC93C" aria-label="yellow" aria-pressed="false"></button><button class="sw" type="button" data-c="#F2A33A" aria-label="orange" aria-pressed="false"></button><button class="sw" type="button" data-c="#E0412F" aria-label="red" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFFFFF" aria-label="white" aria-pressed="false"></button><button class="sw" type="button" data-c="#7C8088" aria-label="grey" aria-pressed="false"></button><button class="sw" type="button" data-c="#8A5E34" aria-label="brown" aria-pressed="false"></button><button class="sw" type="button" data-c="#F5A9BE" aria-label="pink" aria-pressed="false"></button><button class="sw" type="button" data-c="#9DA8F5" aria-label="periwinkle" aria-pressed="false"></button><button class="sw" type="button" data-c="#9FE0C4" aria-label="mint" aria-pressed="false"></button><button class="sw" type="button" data-c="#9CD3EA" aria-label="pale blue" aria-pressed="false"></button></div></div>
+        <div class="statusbar"><span data-hint>pencil: drag to draw</span><span data-xy></span></div>
+      </div>
+      <div class="hi-side">
+        <div class="memo hi-memo">
+          <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>contact</div>
+          <div class="memo-body">
+            <a class="email" href="mailto:sagespark19@gmail.com">sagespark19@gmail.com</a>
+            <div class="cta">
+              <a class="pill primary" href="mailto:sagespark19@gmail.com">email me</a>
+              <a class="pill" href="https://www.linkedin.com/in/sage-park-422842282/" target="_blank" rel="noopener">linkedin</a>
+              <a class="pill" href="#contact">instagram</a>
+            </div>
+          </div>
+        </div>
+        <!-- my playlist, as its own little player -->
+        <div class="np chrome">
+          <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">now playing · s.park media player</span></div>
+          <div class="np-body">
+            <div class="vinyl" aria-hidden="true"><div class="rec"></div><div class="arm"></div></div>
+            <div>
+              <strong class="pl-name">s.park record</strong>
+              <span class="pl-sub">21 songs · made for this site</span>
+            </div>
+          </div>
+          <div class="transport" data-juke aria-label="My playlist">
+            <div class="seek">
+              <span class="lbl" data-pl-time>0:00</span>
+              <div class="pl-bar" aria-hidden="true"><i></i></div>
+              <span class="lbl" data-pl-dur>0:30</span>
+            </div>
+            <div class="deck">
+              <div class="btns">
+                <button class="orb" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+                <button class="orb big" type="button" data-record aria-pressed="false" aria-label="Play or pause the playlist"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+                <button class="orb" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 sage park</span>
+    <span>designed in figma, [built with claude code]</span>
+    <a href="#top">back to the top</a>
+  </div>
+</footer>
+
+<!-- the dock: prev / next part and your place in the case study -->
+<div class="dock chrome" aria-label="Case study progress">
+  <div class="btns">
+    <button class="orb" type="button" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="orb" type="button" data-step="1" aria-label="Next part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+  </div>
+  <div class="info"><span><b class="chapter" data-chapter>try it live</b></span><span class="pl-bar dock-bar" aria-hidden="true"><i data-progress></i></span></div>
+  <span class="count" data-count>1 / 6</span>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* the start menu: what's in it on this page */
+  window.SPMenu = [
+    { label: 'work', key: 'w', icon: 'folder', sub: [
+      { label: 'invetty', icon: 'img:img/invetty-logo.webp', href: 'invetty.html', note: 'case study' },
+      { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
+      { label: 'strike magazine stl', icon: 'img:img/strike/social/avatar.webp', href: 'strike.html', note: 'issues' },
+      { label: 'sleep mode', icon: 'img:img/wake/icon.webp', href: '#top', current: true },
+      'sep',
+      { label: 'all work', icon: 'folder', href: 'index.html#work' } ] },
+    { label: 'this project', key: 's', icon: 'doc', sub: [
+      { label: 'try it live', icon: 'view', href: '#s-live' },
+      { label: 'overview', icon: 'doc', href: '#s-intro' },
+      { label: 'the water clock', icon: 'clock', href: '#s-clock' },
+      { label: 'sleep and wake', icon: 'star', href: '#s-design' },
+      { label: 'what’s next', icon: 'bulb', href: '#s-next' } ] },
+    { label: 'try it live', key: 'l', icon: 'play', href: 'https://psage0817.github.io/wakeup/', external: true },
+    { label: 'about', key: 'a', icon: 'person', href: 'about.html' },
+    { label: 'playlist', key: 'p', icon: 'music', href: '#contact' },
+    { label: 'contact', key: 'c', icon: 'mail', sub: [
+      { label: 'email me', icon: 'mail', href: 'mailto:sagespark19@gmail.com' },
+      { label: 'copy my email', icon: 'copy', action: 'copy-email' },
+      { label: 'linkedin', icon: 'case', href: 'https://www.linkedin.com/in/sage-park-422842282/', external: true },
+      { label: 'instagram', icon: 'camera', href: '#contact' } ] },
+    'sep',
+    { label: 'home', key: 'h', icon: 'home', href: 'index.html' },
+    { label: 'back to the top', key: 'b', icon: 'up', href: '#top' }
+  ];
+  window.SPMenuActions = {
+    'copy-email': function () {
+      var t = function () { if (window.SP) SP.toast('copied sagespark19@gmail.com'); };
+      try { navigator.clipboard.writeText('sagespark19@gmail.com').then(t, function () { if (window.SP) SP.toast('sagespark19@gmail.com'); }); } catch (e) {}
+    }
+  };
+</script>
+<script src="js/startmenu.js"></script>
+<script src="js/sayhi.js"></script>
+<script src="js/aero.js"></script>
+<script src="js/player.js"></script>
+<script src="js/case.js"></script>
+<script src="js/wake.js"></script>
+</body>
+</html>

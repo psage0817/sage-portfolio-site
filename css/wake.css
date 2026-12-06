@@ -1,0 +1,67 @@
+/* wake.css: the sleep mode project page, on top of aero.css, case.css and softspot.css (the notepad).
+   The hero is the app on an iPhone in a dark room; further down, the real app runs live in an iPhone 17 frame. */
+
+/* ---------- the hero: the demo ---------- */
+.wk-hero { position: relative; display: block; padding: 0; background: #000; overflow: hidden; }
+.wk-hero video, .wk-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.title-row img.app-icon { border-radius: 22%; box-shadow: 0 6px 16px -6px rgba(5, 10, 30, .55); }
+
+/* ---------- try it live: an iPhone 17 on its side, like a Figma prototype frame ----------
+   every size is in units of the phone's width (cqw), so it scales as one piece */
+.live { margin-top: 40px; }
+.iphone { position: relative; container-type: inline-size; width: min(100%, 820px); margin: 0 auto; aspect-ratio: 960 / 462; border-radius: 7.3cqw;
+  background: linear-gradient(180deg, #4a4d53 0%, #2a2c30 18%, #1d1e21 60%, #2c2e33 100%);
+  box-shadow: 0 0 0 1px #0b0b0c, inset 0 1px 0 rgba(255,255,255,.28), 0 40px 70px -30px rgba(5, 15, 35, .55), 0 10px 22px -12px rgba(5, 15, 35, .35); }
+.iphone::before { content: ""; position: absolute; inset: .52cqw; border-radius: 6.78cqw; background: #050505; }
+.ip-screen { position: absolute; inset: 1.77cqw; border-radius: 5.5cqw; overflow: hidden; background: #000; }
+.ip-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.ip-island { position: absolute; left: 2.3cqw; top: 50%; width: 2.7cqw; height: 9cqw; margin-top: -4.5cqw; border-radius: 1.35cqw; background: #000; z-index: 2; pointer-events: none; }
+.ip-island::after { content: ""; position: absolute; left: .73cqw; top: 1.04cqw; width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a3550, #05070c 60%); }
+.ip-btn { position: absolute; top: -.42cqw; height: .62cqw; border-radius: .3cqw .3cqw 0 0; background: linear-gradient(180deg, #55585e, #26282b); }
+.ip-b1 { left: 26cqw; width: 11.5cqw; } .ip-b2 { left: 66.7cqw; width: 6.7cqw; }
+.live-off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.2cqw; padding: 3cqw; text-align: center; color: #EEF2FA;
+  background: radial-gradient(70% 90% at 50% 110%, rgba(140, 170, 220, .25), transparent 60%), linear-gradient(180deg, #0B1220, #16233A); transition: opacity .3s ease; }
+.live-off img { width: 6.5cqw; height: 6.5cqw; border-radius: 22%; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); }
+.live-off .orb.big { --s: max(40px, 6cqw); }
+.live.on .live-off { opacity: 0; pointer-events: none; }
+.live-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; }
+.live-links a.text-btn { text-decoration: none; }
+/* the links under the phone: a full 44px to tap, without looking any bigger */
+.live-links .text-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; touch-action: manipulation; }
+
+/* ---------- overview ---------- */
+.wk-overview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center; }
+.wk-overview .memo, .wk-clock .memo, .wk-next .memo { grid-column: auto; grid-row: auto; margin: 0; transform: none; }
+.np-paper p:last-child { margin-bottom: 0; }
+
+/* ---------- the water clock ---------- */
+.wk-clock { margin-top: 36px; }
+.tl { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.tl::before { content: ""; position: absolute; left: 8px; right: 8px; top: 9px; height: 2px; background: linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 30%, transparent)); border-radius: 2px; }
+.tl li { position: relative; padding-top: 34px; }
+.tl li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 4px var(--accent), 0 2px 6px rgba(0, 20, 40, .2); }
+.tl b { display: block; font: 300 clamp(30px, 3vw, 42px)/1 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.tl span { display: block; margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+/* the note under the timeline */
+.wk-clock .wk-clock-note { max-width: 760px; margin-top: 40px; }
+.wk-clock-note ul { margin: 0; padding: 0; list-style: none; }
+.wk-clock-note li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15.5px; line-height: 1.5; color: var(--paper-2); }
+.wk-clock-note li:first-child { border-top: 0; padding-top: 2px; }
+.wk-clock-note li b { color: var(--paper-ink); font-weight: 500; }
+
+/* ---------- what's next ---------- */
+.wk-next { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px; margin-top: 36px; align-items: start; }
+
+@media (max-width: 900px) {
+  .wk-overview, .wk-next { grid-template-columns: 1fr; }
+  .tl { grid-template-columns: 1fr; gap: 18px; }
+  .tl::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .tl li { padding: 0 0 0 30px; }
+}
+
+.memo .try-link { margin-top: 4px; }
+/* on a phone the player is taller than it is wide: it takes the video's shape instead, so the iPhone isn't cut off */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .case-player:has(.wk-hero) { height: auto; min-height: 0; }
+  .case-player .wk-hero { flex: none; aspect-ratio: 16 / 9; height: auto; }
+}

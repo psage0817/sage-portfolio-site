@@ -77,6 +77,7 @@
     ['.projects > .proj > .mini', '', null, 0],
     ['.projects > .proj > .memo', 'rv-side', null, 0],
     ['.soon-row > .proj', '', '.soon-row', 90],
+    ['.exp-grid > .proj', '', '.exp-grid', 90],
     ['.hi-grid .paint, .hi-grid .hi-memo, .hi-grid .np', '', '.hi-grid', 110],
     ['.viewer, .pair-win, .persona, .findings, .next, .upnext, .notepad, .ss-research > .memo', '', null, 0],
     ['.ss-overview > .memo, .ss-overview > .imsg', '', '.ss-overview', 120],

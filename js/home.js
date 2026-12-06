@@ -167,7 +167,18 @@
         }
         p.hidden = hide;
       });
+      // the design extras row hides when none of its cards are showing
+      var exp = document.querySelector('[data-experiments]');
+      if (exp) exp.hidden = !exp.querySelector('.proj:not([hidden])');
     });
+  });
+
+  /* design extras: each card's clip loops while it's on screen (not for people who turn off animations) */
+  document.querySelectorAll('[data-exp-loop]').forEach(function (v) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var r = v.play(); if (r && r.catch) r.catch(function () {}); } else v.pause(); });
+    }, { rootMargin: '100px 0px' }).observe(v);
   });
 
 })();
