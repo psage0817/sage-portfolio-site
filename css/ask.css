@@ -26,14 +26,14 @@
 
 /* the paper: the conversation, then the box you type in */
 .ask-paper { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 7px; border-radius: 8px; background: var(--paper); color: var(--paper-ink); overflow: hidden; }
-.ask-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 16px 14px 8px; list-style: none; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+.ask-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin: 0; padding: 16px 14px 8px; list-style: none; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
 .ask-log li { display: flex; flex-direction: column; align-items: flex-start; }
-.ask-log li.me { align-items: flex-end; }
+.ask-log li.ask-me { align-items: flex-end; }
 
 .ask-bubble { max-width: 86%; margin: 0; padding: 9px 13px; border-radius: 18px; font-size: 15px; line-height: 1.42; text-wrap: pretty; overflow-wrap: anywhere;
   background: #E9E9EB; color: #111; border-bottom-left-radius: 6px; }
 :root[data-theme="night"] .ask-bubble { background: #2A2D32; color: #F2F3F5; }
-.me .ask-bubble { color: #fff; border-radius: 18px; border-bottom-right-radius: 6px;
+.ask-me .ask-bubble { color: #fff; border-radius: 18px; border-bottom-right-radius: 6px;
   background: linear-gradient(180deg, color-mix(in oklab, var(--accent-fill) 85%, white), var(--accent-fill)); }
 .ask-bubble p { margin: 0; }
 .ask-bubble p + p { margin-top: .55em; }
@@ -87,11 +87,17 @@
 @media (hover: hover) { .menubar nav .nav-ask:hover { background-size: 100% 1px; } }
 .menubar nav .nav-ask[aria-expanded="true"] { background-size: 100% 1px; }
 
-/* phones: a sheet from the bottom, full width */
+/* phones: a sheet up from the bottom edge, over a dimmed page that stays still. it rides above the keyboard (--ask-kb, from js/ask.js) */
+.ask-scrim { display: none; }
 @media (max-width: 560px) {
-  .ask { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: auto; height: min(78dvh, 640px); transform-origin: 50% 100%; }
+  .ask { left: 0; right: 0; bottom: var(--ask-kb, 0px); width: auto; height: min(calc(100dvh - var(--ask-kb, 0px) - 44px), 760px);
+    border-radius: 14px 14px 0 0; padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; transform-origin: 50% 100%; }
   .ask[data-state="closed"] { transform: translateY(24px); }
-  .ask-bubble { max-width: 90%; }
+  .ask-bubble { max-width: 82%; }
+  .ask-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(4, 12, 24, .45); transition: opacity .22s ease; touch-action: none; }
+  html:not(.ask-open) .ask-scrim { opacity: 0; pointer-events: none; }
+  html.ask-open, html.ask-open body { overflow: hidden; }
+  .ask-bar, .ask-note { touch-action: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

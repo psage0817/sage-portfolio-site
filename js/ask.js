@@ -38,6 +38,15 @@
 
   document.querySelectorAll('.nav-ask[hidden]').forEach(function (b) { b.hidden = false; });
 
+  var scrim = document.createElement('div'); scrim.className = 'ask-scrim'; scrim.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(scrim, win);
+  var root = document.documentElement;
+  function keyboard() {
+    var vv = window.visualViewport; if (!vv) return;
+    win.style.setProperty('--ask-kb', Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + 'px');
+  }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', keyboard); visualViewport.addEventListener('scroll', keyboard); }
+
   var log = win.querySelector('.ask-log'), form = win.querySelector('.ask-form'), box = win.querySelector('textarea'), send = win.querySelector('.ask-send');
   var turns = [], busy = null, opener = null, epoch = 0;
 
@@ -60,13 +69,16 @@
     });
   }
   function row(who, text) {
-    var li = document.createElement('li'); li.className = who;
+    var li = document.createElement('li'); li.className = 'ask-' + who;
     var b = document.createElement('div'); b.className = 'ask-bubble';
     if (text != null) fill(b, text);
     li.appendChild(b); log.appendChild(li); scroll();
     return b;
   }
-  function scroll() { log.scrollTop = log.scrollHeight; }
+  // follow the newest message only while the reader is already at the bottom, so scrolling up to reread isn't yanked away
+  var stick = true;
+  function scroll(force) { if (force) stick = true; if (stick) log.scrollTop = log.scrollHeight; }
+  log.addEventListener('scroll', function () { stick = log.scrollHeight - log.scrollTop - log.clientHeight < 48; }, { passive: true });
 
   // an answer can end with one line of follow-ups: "[more] question | question". it never shows as text.
   function split(text) {
@@ -128,7 +140,7 @@
     q = String(q || '').trim().slice(0, MAX_LEN);
     if (!q || busy) return;
     log.querySelectorAll('.ask-try').forEach(function (l) { l.remove(); });
-    row('me', q);
+    stick = true; row('me', q);
     turns.push({ role: 'user', content: q });
     box.value = ''; grow(); update();
     var bubble = row('them', null);
@@ -187,16 +199,16 @@
     opener = from || document.activeElement;
     // the "sage says" tip sits where the chat opens: put it away
     var tip = document.querySelector('.msg[data-note]:not(.later):not(.is-gone) [data-msg-close]'); if (tip) tip.click();
-    win.dataset.state = 'open';
+    win.dataset.state = 'open'; root.classList.add('ask-open'); keyboard();
     triggers().forEach(function (t) { t.setAttribute('aria-expanded', 'true'); });
-    scroll();
+    scroll(true);
     // phones: don't pop the keyboard up over the conversation straight away
     if (!matchMedia('(hover: none)').matches) setTimeout(function () { box.focus({ preventScroll: true }); }, reduce.matches ? 0 : 60);
     else send.focus({ preventScroll: true });
   }
   function close() {
     if (win.dataset.state !== 'open') return;
-    win.dataset.state = 'closed';
+    win.dataset.state = 'closed'; root.classList.remove('ask-open');
     triggers().forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
     if (opener && opener.isConnected && opener !== document.body && getComputedStyle(opener).visibility !== 'hidden') opener.focus({ preventScroll: true });
   }
@@ -205,6 +217,7 @@
     if (t) { e.preventDefault(); win.dataset.state === 'open' ? close() : open(t); }
   });
   win.querySelector('[data-ask-close]').addEventListener('click', close);
+  scrim.addEventListener('click', close);
   // the reload button: forget this conversation and start over
   function fresh() {
     epoch++; if (busy) busy.abort();
