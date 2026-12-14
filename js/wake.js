@@ -33,7 +33,8 @@
 
   /* ---------- try it live ----------
      the real app loads on its own once you scroll near it, so it's already running when you get there.
-     The icon covers the screen until the app has loaded (or for a few seconds at most). */
+     The icon covers the screen until the app has loaded (or for a few seconds at most).
+     Pause switches the app off (the icon comes back) and play starts it again from 8:29. */
   var live = document.querySelector('[data-live]');
   if (live) {
     var LIVE = 'https://psage0817.github.io/wakeup/';
@@ -42,7 +43,7 @@
       var f = document.createElement('iframe');
       f.src = LIVE; f.title = 'Sleep Mode, running live';
       f.allow = 'autoplay; fullscreen';
-      var show = function () { live.classList.add('on'); };
+      var show = function () { if (f.isConnected) live.classList.add('on'); };
       f.addEventListener('load', function () { setTimeout(show, 400); });
       setTimeout(show, 6000);
       var scr = live.querySelector('.live-screen');
@@ -54,6 +55,14 @@
       }, { rootMargin: '400px 0px' });
       seen.observe(live);
     } else load();
+    var pause = live.querySelector('[data-live-pause]');
+    pause.addEventListener('click', function () {
+      var f = live.querySelector('iframe');
+      if (f) { live.classList.remove('on'); f.remove(); }
+      else load();
+      pause.textContent = f ? 'play' : 'pause';
+      pause.setAttribute('aria-pressed', String(!!f));
+    });
     live.querySelector('[data-live-fs]').addEventListener('click', function () {
       var el = live.querySelector('.live-screen');
       try { (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(function () { window.open(LIVE, '_blank', 'noopener'); }); } catch (e) { window.open(LIVE, '_blank', 'noopener'); }
