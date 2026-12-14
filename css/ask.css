@@ -19,6 +19,10 @@
 .ask-bar { flex: none; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 5px 0 11px; font-size: 13px; font-weight: 600; color: var(--ink-on-chrome); }
 .ask-bar .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ask-bar .t span { font-weight: 400; opacity: .75; }
+.ask-bar .ask-new { margin-right: -2px; }
+.ask-bar .ask-new svg { width: 12px; height: 12px; }
+/* the reload button brightens on hover instead of turning red like close */
+@media (hover: hover) and (pointer: fine) { .ask-bar .ask-new:hover { color: var(--orb-ink); background: linear-gradient(180deg, rgba(255,255,255,calc(.7*var(--gloss))), rgba(255,255,255,0) 55%), var(--orb); filter: brightness(1.12); } }
 
 /* the paper: the conversation, then the box you type in */
 .ask-paper { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 7px; border-radius: 8px; background: var(--paper); color: var(--paper-ink); overflow: hidden; }

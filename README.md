@@ -47,7 +47,7 @@ chat/      sagebot's server and notes (see chat/README.md)
 
 **Colours.** The few colours at the top of `:root` in `css/aero.css` (`--tint`, `--accent`, `--seek`, `--notes`, `--ground-pick`, `--night-top`, `--night-bot`). Everything else on the site is mixed from these, for both day and night.
 
-**sagebot.** What the chat knows is in `chat/about-sage.md`, and how it answers is in `chat/rules.md`. After changing either, deploy the worker again (`chat/README.md` has the steps). The chat window itself is `js/ask.js` and `css/ask.css`; its suggested questions are `TRY` near the top of `js/ask.js`.
+**sagebot.** What the chat knows is in `chat/about-sage.md`, and how it answers is in `chat/rules.md`. After changing either, deploy the worker again (`chat/README.md` has the steps). The chat window itself is `js/ask.js` and `css/ask.css`; its suggested questions are `TRY` near the top of `js/ask.js`, and the reload button in its titlebar starts a new chat.
 
 **Start menu.** Each page lists its own menu items in `window.SPMenu`, just above where it loads `js/startmenu.js`.
 
