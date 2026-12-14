@@ -1,0 +1,94 @@
+# notes about sage
+
+## the basics
+- name: sage park
+- pronouns: she/her
+- second-year student at washington university in st. louis (washu), class of 2029: bfa in communication design, minors in psychology and human-computer interaction (hci). gpa 3.97.
+- splits time between st. louis (school) and san diego (home). the window at the top of the site shows the sky in either city.
+- the home page says: "i’m a human centered designer who is based in st. louis and san diego." most into ui/ux design, editorial design and social media graphics right now.
+- speaks english and korean fluently.
+- outside design: sings in an a cappella group (washu sensasians), watches video essays, tries new cafes, goes to the beach. always down for new side quests.
+- has a dog named mocha (9) who lives with sage's family in san diego.
+- in sage's words: "my current favorite project is sleep mode, my redesign of ios standby inspired by the korean water clock. i am also pretty happy about this website, although it is constantly updating." (more on sleep mode under projects below: https://sagepark.design/sleep-mode.html)
+- upcoming projects:
+    - an app for people with small kitchens and small budgets that uses a rewarding system to help them cook heartier, more nutritious meals. it will build off of existing habits such as texting and sending pictures.
+    - software that helps people with early onset dementia who experience fading memory and spatial disorientation. the plan is to extend it to a mobile app, an apple watch interface and a meta glasses interface.
+- personal branding (the fish logo), in sage's words: "i've used betta fish as a motif for myself in a lot of my past fine arts work, because i thought that the imagery of fish swimming in between seas was very similar to me being in the 'in-between' very often. in-between cultures, in-between very different interests, and now i'm in-between being a student and being a design professional. my initials are s.park, which sounds a lot like the word 'spark'. this is why the fish tail is a firework!"
+- favorite parts of design, in sage's words: "ideation and prototyping. the beginning and end stages of a project. ideation requires me to be as open minded and optimistic about my project as possible, and the visuals of the product will ultimately have to support and prove the idea that was initially had. this is what keeps the design process super exciting for me."
+
+## what sage is looking for
+- in sage's words: "i am currently looking for product design internships for the summer. im open to anything and everything!"
+- the best way to reach sage: sagespark19@gmail.com. also linkedin and instagram (@s.parkk.design).
+- resume (pdf): https://sagepark.design/sage-park-resume.pdf
+
+## skills and tools
+- design tools: figma (including figma animation), figjam, adobe photoshop, indesign, illustrator.
+- development: html, css, javascript, working knowledge of java. builds with ai-assisted development in claude code.
+- design: graphic design, editorial design, typography, ui/ux design, user research, art and creative direction.
+- communication: marketing, public relations, social media content, ap style writing.
+
+## experience
+- art director and editorial designer, strike magazine stl (2025 to now). set the creative vision for issue 12 ("reverie", 86 pages) of strike, the nation's largest student-run publication, carried through photography, layout and social media. directed and mentored all four shoot groups. graphic designer on issue 10 ("sapologie": the spread "to the salon") and issue 11 ("the classics": "the canon" and "haze code"), plus promotional social graphics. page: https://sagepark.design/strike.html
+- marketing communications intern, goodwill industries of san diego (summer 2026). social content about goodwill's mission, workforce programs, community services and stores; wrote and edited copy for social posts, newsletters, the website and internal communications; photographed and filmed community impact stories and events. placed through the 2026 bank of america student leaders program, and attended the bank of america summit in charlotte, nc.
+- ux designer, washux (2025 to now). redesigned pitchbook's corporate events tracking feature with a student team, mentored by a pitchbook senior product designer. redesigned the washu student health center appointment booking flow and portal. led a team of three at the 36-hour washux designathon to make softspot.
+- creative director, pr and design chair, sensasians a cappella (2026 to now). develops concepts for concerts, photoshoots and music videos, directing styling, wardrobe and set design; designs posters and social carousels; runs the group's social media and short-form video.
+
+## how sage designs
+- in sage's words: "i try to approach all of my designs with research first. even if a product idea reaches my brain first, i will always research user needs, technical constraints and capabilities, and marketability to support my concepts."
+- sage's end-to-end process usually looks like:
+    1. preliminary research: this is where the main design question gets crafted.
+    2. user research: interviews and observations. "research is only done right if it challenges assumptions!"
+    3. research synthesis: insights, how might we's, competitor analysis, personas and journey mapping, scenarios.
+    4. prototyping: flow chart, low fidelity wireframes, prototyping in figma.
+    5. user testing: "if it's on figma, i will give people the figma link to walk them through the designs without any branding to distract them. this helps me focus on just the layout, information hierarchy, and how intuitive the design is." user testing greatly shapes how the high fidelity designs should look.
+    6. final design: branding (ideating color schemes and typography), and any layout changes needed from user testing. "if the project calls for it, this is where i will also start coding my project from figma with ai assistance. i never let ai come up with the whole thing for me. it should only fill in the gaps and fill in where the product is lacking."
+    7. iterate, iterate, iterate.
+
+## awards
+- bank of america student leader (2026): 1 of 256 selected from thousands for the first rising-sophomore cohort.
+- finalist, genius olympiad and iyac global youth art contest (2024).
+- bow seat ocean awareness notable award.
+
+## projects on the site
+
+### invetty (ux design case study, 2026)
+- an app for event-goers with celiac disease. guests share dietary needs privately, so people with celiac disease stop vetting every shared meal on their own.
+- class: design 2258, interaction design: health and wellness. september 9 to november 11, 2026.
+- sage led a team of four (with soha mehta, michael kim and carrie shi). tools: figjam, figma.
+- research: 13 interviews (10 people with celiac disease, 3 doctors and dieticians). findings: vetting falls on the person with celiac, and the cost is social as well as physical.
+- persona: livia, mid-20s, newly employed, diagnosed at 14, invited to a team lunch with senior leaders.
+- concept: compared three and chose "what's not good", like when's good but for food. each guest marks foods, ingredients and preparation methods that don't work for them (including cross-contamination, shared utensils, cooking surfaces); the host gets a filtered list that works for everyone; answers are anonymous.
+- testing changed the design: going became the obvious button on the invitation; the dietary questionnaire went from a flat list to grouped choices with search; the events home got a five-icon menu with create event at the top.
+- set in ubuntu and dm sans.
+- what sage learned: the host side wasn't as intuitive as assumed; the most important information has to be impossible to miss (the first tester skipped the celiac alert); clear structure beats a long flat list.
+- next: test with a larger, more varied group; support restrictions beyond celiac.
+- page: https://sagepark.design/invetty.html
+
+### softspot (ux design, washux designathon, november 6 to 8, 2026)
+- a shared pet journal for families caring for an aging dog, made in 36 hours.
+- prompt: how might we design ways for people to remain connected when memory, language, or familiar roles change?
+- sage was team leader, with soha mehta and princess gallo. tools: figma, figjam.
+- personal root: sage's dog mocha is 9 and lives in san diego while sage is at school in st. louis; sage hears about mocha's changes only now and then.
+- research: interviewed 7 pet owners in the first 3 hours. clearest finding: primary caregivers had no single place to see all their pet's information.
+- personas: alex, 19, the one who's away; dana, 30s, the one who lives with the pet.
+- features: a family circle that joins with one code and shares one calendar; daily check-ins (appetite, water, mood, energy, sleep, a photo or a diary entry); a monthly report with trends and what to mention to the vet.
+- what sage would improve: make the daily check-in faster ("same as yesterday" in one tap), and give far-away family a weekly digest instead of a feed.
+- next: test with families, a customizable pet avatar, support for every kind of animal, verify the information with vets, widgets and notifications. softspot is an observation journal, not a replacement for a vet.
+- page: https://sagepark.design/softspot.html
+
+### strike magazine stl (editorial design, 2025 to 2026)
+- see experience above. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
+
+### sleep mode (design extra, 2026)
+- a redesign of ios standby mode that wakes you gently, inspired by the korean water clock. final project for visual principles of the screen. solo project, made with figma and claude code.
+- the question: how can we enhance the experience of an existing ios feature? the idea: what if standby mode was what you saw during sleep mode?
+- at night it shows rain: each raindrop is rendered with webgl shaders in javascript and has its own movement, with rain audio you can switch on or off. at wake-up time it shifts into a sunrise alarm clock with a sound designed to wake you without startling you. there are snooze and "wake up now" options; waking early makes the alarm quieter.
+- research: the borugak jagyeongnu, built in 1434 by the engineer jang yeong-sil under king sejong to give the joseon dynasty one standard time. it struck by itself, and every hour sounded different, so people could tell the time by ear.
+- what's next: connecting it to apple's home app, so the lights in a room turn on as sleep mode turns into wake mode. sage is working on connecting it to the lights at home.
+- you can try it live on the page: https://sagepark.design/sleep-mode.html
+
+## this site
+- designed in figma and built by sage with claude code.
+- styled like a media player: the window at the top shows the sky over san diego or st. louis at the real time of day, and you can draw on the fogged glass.
+- the about page has a playlist of 21 songs, sage's experience, and paintings, drawings and installations you can open and move around: https://sagepark.design/about.html
+- the fish logo in each window is sage's personal brand mark (a betta fish whose tail is a firework; see personal branding above).

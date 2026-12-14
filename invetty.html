@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/ask.css">
 <link rel="stylesheet" href="css/case.css">
 <!-- Vercel Web Analytics -->
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -36,7 +37,7 @@
     <section class="case-player chrome" aria-label="invetty">
       <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">invetty · s.park media player</span></div>
       <div class="menubar">
-        <nav aria-label="Main"><a href="index.html#work">work</a><a href="about.html">about</a><a href="#contact">contact</a></nav>
+        <nav aria-label="Main"><a href="index.html#work">work</a><a href="about.html">about</a><a href="#contact">contact</a><button type="button" class="nav-ask" data-ask hidden>ask<span class="wide-only"> sage</span></button></nav>
         <a class="back" href="index.html#work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>all work</a>
       </div>
       <!-- the two flows, side by side; the controls below play them and have nothing to do with scrolling -->
@@ -367,17 +368,20 @@
       { label: 'copy my email', icon: 'copy', action: 'copy-email' },
       { label: 'linkedin', icon: 'case', href: 'https://www.linkedin.com/in/sage-park-422842282/', external: true },
       { label: 'instagram', icon: 'camera', href: '#contact' } ] },
+    { label: 'ask sagebot', key: 'g', icon: 'chat', action: 'ask', note: 'ai' },
     'sep',
     { label: 'home', key: 'h', icon: 'home', href: 'index.html' },
     { label: 'back to the top', key: 'b', icon: 'up', href: '#top' }
   ];
   window.SPMenuActions = {
+    'ask': function () { if (window.SPAsk) SPAsk.open(document.querySelector('.start-btn')); },
     'copy-email': function () {
       var t = function () { if (window.SP) SP.toast('copied sagespark19@gmail.com'); };
       try { navigator.clipboard.writeText('sagespark19@gmail.com').then(t, function () { if (window.SP) SP.toast('sagespark19@gmail.com'); }); } catch (e) {}
     }
   };
 </script>
+<script src="js/ask.js"></script>
 <script src="js/startmenu.js"></script>
 <script src="js/sayhi.js"></script>
 <script src="js/aero.js"></script>
