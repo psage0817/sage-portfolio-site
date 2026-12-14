@@ -16,11 +16,13 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   var svgX = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  var svgNew = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6.2A4 4 0 1 1 8.7 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.3 1.2v2.4H6.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var win = document.createElement('section');
   win.className = 'ask'; win.id = 'ask'; win.dataset.state = 'closed';
   win.setAttribute('role', 'dialog'); win.setAttribute('aria-modal', 'false'); win.setAttribute('aria-labelledby', 'ask-title');
   win.innerHTML =
     '<div class="ask-bar"><span class="app-orb" aria-hidden="true"></span><span class="t" id="ask-title">sagebot <span>· s.park messenger</span></span>' +
+      '<button class="msg-x ask-new" type="button" data-ask-new aria-label="Start a new chat" title="new chat">' + svgNew + '</button>' +
       '<button class="msg-x" type="button" data-ask-close aria-label="Close sagebot">' + svgX + '</button></div>' +
     '<div class="ask-paper">' +
       '<ol class="ask-log" aria-live="polite" aria-relevant="additions"></ol>' +
@@ -37,7 +39,7 @@
   document.querySelectorAll('.nav-ask[hidden]').forEach(function (b) { b.hidden = false; });
 
   var log = win.querySelector('.ask-log'), form = win.querySelector('.ask-form'), box = win.querySelector('textarea'), send = win.querySelector('.ask-send');
-  var turns = [], busy = null, opener = null;
+  var turns = [], busy = null, opener = null, epoch = 0;
 
   // ---- text: paragraphs, with links only to my own places, set as text (never as markup) ----
   function fill(el, text) {
@@ -131,16 +133,18 @@
     box.value = ''; grow(); update();
     var bubble = row('them', null);
     bubble.innerHTML = '<span class="ask-dots" aria-label="thinking"><i></i><i></i><i></i></span>';
-    var ctl = new AbortController(); busy = ctl; win.classList.add('busy'); update();
+    var my = epoch, ctl = new AbortController(); busy = ctl; win.classList.add('busy'); update();
     var list = turns.slice(-MAX_TURNS).map(function (t) { return { role: t.role, content: t.content }; }); if (list[0].role !== 'user') list = list.slice(1);
     var got = '';
     var go = (cfg.send || viaEndpoint)(list, function (t) { got = t; var b = split(t).body; if (b) { fill(bubble, b); scroll(); } }, ctl.signal);
     Promise.resolve(go).then(function (text) {
+      if (my !== epoch) return; // the chat was cleared while this was answering
       var s = split(text || got);
       if (!s.body) throw { code: 'empty' };
       fill(bubble, s.body); turns.push({ role: 'assistant', content: s.body, more: s.more }); save();
       followUps(s.more);
     }).catch(function (e) {
+      if (my !== epoch) return;
       var keep = split((e && e.text) || got).body;
       if (e && (e.code === 'cancelled' || e.name === 'AbortError')) {
         if (keep) { fill(bubble, keep); turns.push({ role: 'assistant', content: keep }); save(); }
@@ -201,12 +205,20 @@
     if (t) { e.preventDefault(); win.dataset.state === 'open' ? close() : open(t); }
   });
   win.querySelector('[data-ask-close]').addEventListener('click', close);
+  // the reload button: forget this conversation and start over
+  function fresh() {
+    epoch++; if (busy) busy.abort();
+    turns = []; save(); greet();
+    box.value = ''; grow(); update();
+    if (!matchMedia('(hover: none)').matches) box.focus({ preventScroll: true });
+  }
+  win.querySelector('[data-ask-new]').addEventListener('click', fresh);
   win.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (busy) busy.abort(); else close(); } });
   triggers().forEach(function (t) { t.setAttribute('aria-controls', 'ask'); t.setAttribute('aria-expanded', 'false'); });
 
   window.SPAsk = {
     open: open, close: close,
-    reset: function () { if (busy) busy.abort(); turns = []; save(); greet(); },
+    reset: fresh,
     refresh: function () { restore(); }
   };
 })();
