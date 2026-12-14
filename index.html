@@ -36,6 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/ask.css">
 <!-- Vercel Web Analytics -->
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
@@ -53,7 +54,7 @@
         </span>
       </div>
       <div class="menubar">
-        <nav aria-label="Main"><a href="#work">work</a><a href="about.html">about</a><a href="#contact">contact</a></nav>
+        <nav aria-label="Main"><a href="#work">work</a><a href="about.html">about</a><a href="#contact">contact</a><button type="button" class="nav-ask" data-ask hidden>ask<span class="wide-only"> sage</span></button></nav>
         <div class="clock-wrap">
         <button class="clock" type="button" aria-expanded="false" aria-controls="clock-pop">
           <svg class="chip-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -296,10 +297,12 @@
       { label: 'copy my email', icon: 'copy', action: 'copy-email' },
       { label: 'linkedin', icon: 'case', href: 'https://www.linkedin.com/in/sage-park-422842282/', external: true },
       { label: 'instagram', icon: 'camera', href: '#contact' } ] },
+    { label: 'ask sagebot', key: 'g', icon: 'chat', action: 'ask', note: 'ai' },
     'sep',
     { label: 'back to the top', key: 'b', icon: 'up', href: '#top' }
   ];
   window.SPMenuActions = {
+    'ask': function () { if (window.SPAsk) SPAsk.open(document.querySelector('.start-btn')); },
     'city-sd': function () { document.querySelector('[data-pick-city="sd"]').click();  },
     'city-stl': function () { document.querySelector('[data-pick-city="stl"]').click();  },
     'replay': function () { if (window.SPIntro) SPIntro(); },
@@ -310,6 +313,7 @@
     }
   };
 </script>
+<script src="js/ask.js"></script>
 <script src="js/startmenu.js"></script>
 <script src="js/sayhi.js"></script>
 <script src="js/aero.js"></script>

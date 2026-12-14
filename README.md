@@ -30,8 +30,8 @@ Then open http://localhost:8000.
 `css/aero.css` and the shared scripts (`startmenu.js`, `aero.js`, `player.js`) are used on every page, and `sayhi.js` on every page with the drawing window. Most pages also have their own stylesheet and script, for example `strike.html` uses `css/strike.css` and `js/strike.js`, and the home page uses `js/home.js`. The case studies and `sleep-mode.html` share `css/case.css` and `js/case.js`. `css/site.css` is left over from an older version and isn't used.
 
 ```
-css/       aero.css (shared), case.css, softspot.css, strike.css, about.css, wake.css (sleep mode)
-js/        shared: startmenu, aero, player, sayhi (the drawing window)
+css/       aero.css (shared), case.css, softspot.css, strike.css, about.css, wake.css (sleep mode), ask.css (the sagebot chat)
+js/        shared: startmenu, aero, player, sayhi (the drawing window), ask (the sagebot chat)
            home: glass (the window view), sky, home
            case studies: case, invetty, softspot
            sleep mode: wake
@@ -40,11 +40,14 @@ js/        shared: startmenu, aero, player, sayhi (the drawing window)
 img/       images for each page, in folders by page
 video/     screen recordings for the case studies and sleep mode
 fonts/     the handwriting font
+chat/      sagebot's server and notes (see chat/README.md)
 ```
 
 ## Editing content
 
 **Colours.** The few colours at the top of `:root` in `css/aero.css` (`--tint`, `--accent`, `--seek`, `--notes`, `--ground-pick`, `--night-top`, `--night-bot`). Everything else on the site is mixed from these, for both day and night.
+
+**sagebot.** What the chat knows is in `chat/about-sage.md`, and how it answers is in `chat/rules.md`. After changing either, deploy the worker again (`chat/README.md` has the steps). The chat window itself is `js/ask.js` and `css/ask.css`; its suggested questions are `TRY` near the top of `js/ask.js`.
 
 **Start menu.** Each page lists its own menu items in `window.SPMenu`, just above where it loads `js/startmenu.js`.
 

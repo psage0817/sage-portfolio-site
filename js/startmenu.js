@@ -5,7 +5,8 @@
   'use strict';
   var root = document.documentElement;
   var bar = document.querySelector('.menubar');
-  var items = window.SPMenu || [];
+  // the chat item only shows once the chat is on (js/ask.js loads first)
+  var items = (window.SPMenu || []).filter(function (it) { return !(it && it.action === 'ask' && !window.SPAsk); });
   if (!bar) return;
 
   /* ---------- icons: small glossy drawings in one family ---------- */
