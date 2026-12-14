@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   // the worker's address, once it's deployed (chat/README.md has the steps). until then the chat stays hidden.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://ask-sage.sagepark.workers.dev';
   var cfg = window.SPAskCfg = window.SPAskCfg || {};
   cfg.endpoint = cfg.endpoint || ENDPOINT;
   if (!cfg.endpoint && !cfg.send) return;
