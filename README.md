@@ -62,7 +62,7 @@ fonts/     the handwriting font
 - The intro is in `about.html`. Wrap a word in `<mark class="hl">` to highlight it.
 - The resume is `sage-park-resume.pdf` in the top folder. To update it, replace that file with the new PDF under the same name.
 - Each role in experience is an `<li><details>` in `about.html`. The `<summary>` is the line you see; the list under it is what opens.
-- The logo: `img/brand/mark.webp` is the small koi mark in every titlebar and on the s.park button (`.app-orb` in `css/aero.css`). The browser tab icon is `favicon.ico` plus `img/brand/favicon-32.png`, and `img/brand/apple-touch-icon.png` is the icon when someone saves the site to a phone's home screen. To change the logo, replace those four files at the same sizes.
+- The logo: `img/brand/mark.webp` is the small koi mark in every titlebar and on the s.park button (`.app-orb` in `css/aero.css`). The browser tab icon is `favicon.ico` plus `img/brand/favicon-32.png` (the same round orb), and `img/brand/apple-touch-icon.png` is the icon when someone saves the site to a phone's home screen. To change the logo, replace those four files at the same sizes.
 - The photos in "currently..." are the `ROLL` list at the top of `js/about.js`. `name` is the caption and `alt` describes the photo for screen readers. Photos go in `img/about/roll/`.
 - The fine arts pieces are the `ART` list at the top of `js/etc.js`, with images in `img/etc/` (`m/` small, `l/` large). The three pieces that start open are set in `seed()` in `js/minidesk.js`.
 
