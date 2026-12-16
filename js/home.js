@@ -159,7 +159,9 @@
       var f = b.getAttribute('data-filter');
       document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       projs.forEach(function (p) {
-        var hide = f !== 'all' && p.getAttribute('data-cat') !== f;
+        // a card can sit in more than one filter (data-cat="extra code"); a data-only card shows just for its own filter
+        var cats = p.getAttribute('data-cat').split(' ');
+        var hide = p.hasAttribute('data-only') ? cats.indexOf(f) < 0 : (f !== 'all' && cats.indexOf(f) < 0);
         // the ones that come back settle in, instead of popping into place
         if (p.hidden && !hide) {
           p.classList.remove('is-back'); void p.offsetWidth; p.classList.add('is-back');

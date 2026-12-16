@@ -84,7 +84,7 @@
 - next: test with families, a customizable pet avatar, support for every kind of animal, verify the information with vets, widgets and notifications. softspot is an observation journal, not a replacement for a vet.
 - page: https://sagepark.design/softspot.html
 
-### sens synth (interaction design, 2026)
+### sens synth (creative coding, 2026)
 - a synth you play in american sign language, made for sage's a cappella group, washu sensasians. design and code by sage, made with figma, react, typescript and claude code.
 - how it works: a webcam and google's mediapipe hand landmarker find 21 points on each hand, in the browser. the left hand signs the asl letters a to g to set the key. the right hand sets the kind of chord: a fist is major, one finger minor, two fingers dominant 7th, three fingers major 7th, an open hand suspended 4th, thumb out minor 7th. leaning the right hand left or right makes it flat or sharp. the asl-to-chord key is sage's own.
 - two modes: play along to songs sensasians has sung since fall 2025, with their chords worked out bar by bar, or free play, to sign along to any song. picking a song works with your hands too: a ring follows your hand, a pinch clicks, and pinky up or down scrolls.
@@ -110,7 +110,7 @@
 ### strike magazine stl (editorial design, design extra, 2025 to 2026)
 - see experience above. made in indesign and photoshop. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
 
-### sleep mode (design extra, 2026)
+### sleep mode (design extra, also under creative coding, 2026)
 - a redesign of ios standby mode that wakes you gently, inspired by the korean water clock. final project for visual principles of the screen. solo project, made with figma and claude code.
 - the question: how can we enhance the experience of an existing ios feature? the idea: what if standby mode was what you saw during sleep mode?
 - at night it shows rain: each raindrop is rendered with webgl shaders in javascript and has its own movement, with rain audio you can switch on or off. at wake-up time it shifts into a sunrise alarm clock with a sound designed to wake you without startling you. there are snooze and "wake up now" options; waking early makes the alarm quieter.
