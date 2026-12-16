@@ -57,13 +57,13 @@ chat/      sagebot's server and notes (see chat/README.md)
 
 **Playlist.** The Spotify playlist link, its name and the song count are at the top of `js/player.js`.
 
-**Home.** The rotating words under the headline are the `WORDS` lists in `js/home.js`. To add a project to the work section, copy one of the `<article class="proj">` blocks in `index.html`. Design extras are the smaller `<article class="proj exp-card">` blocks under them; copy one to add another.
+**Home.** The rotating words under the headline are the `WORDS` lists in `js/home.js`. To add a project to the work section, copy one of the `<article class="proj">` blocks in `index.html`. Design extras are the smaller `<article class="proj exp-card">` blocks under them; copy one to add another. Every card's picture is a short muted clip (`video/*-loop.mp4`, about 12 seconds, 960×600) with a poster image of its first frame; it plays only while the card is on screen, and not at all for people who turn off animations.
 
 **Case studies.** Each `<section class="sec">` sets its name and icon in the side menu with `data-name` and `data-icon`.
 
 **sens synth.** The live app's address is `LIVE` in `js/sens.js` (and the links in `sens-synth.html`). The hero video is `video/sens-video.mp4`, the clips in "how you play" are `video/sens-letters.mp4`, `sens-picking.mp4` and `sens-hearts.mp4`, and the home card's clip is `video/sens-synth-loop.mp4`. The ASL hand drawings are in `img/sens/hands`. The hand landmark diagram is an inline SVG in the "how it sees your hands" section.
 
-**kitchenette.** The video at the top is the whole prototype recording, `video/kit-full.mp4`. The one in "the working feature" is `video/kit-demo.mp4`, the same recording starting from the tap on the chat tab. The screens are in `img/kit`, and the home card's picture is `img/kit/card.webp`.
+**kitchenette.** The video at the top is the whole prototype recording, `video/kit-full.mp4`. The one in "the working feature" is `video/kit-demo.mp4`, the same recording starting from the tap on the chat tab. The screens are in `img/kit`, and the home card's clip is `video/kitchenette-loop.mp4`.
 
 **Sleep mode.** The live app's address is `LIVE` in `js/wake.js` (and the links in `sleep-mode.html`). The hero video is `video/wake-room.mp4`, and the home card's clip is `video/room-loop.mp4`.
 

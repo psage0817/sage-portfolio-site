@@ -173,7 +173,7 @@
     });
   });
 
-  /* design extras: each card's clip loops while it's on screen (not for people who turn off animations) */
+  /* the work cards: each card's clip loops while it's on screen (not for people who turn off animations) */
   document.querySelectorAll('[data-exp-loop]').forEach(function (v) {
     if (reduce || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {

@@ -309,7 +309,8 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) and (pointer: fine) { .seg button:hover { color: var(--ink); } }
 .seg button[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); box-shadow: 0 1px 3px rgba(0, 20, 40, .14); font-weight: 500; }
 
-.projects { display: grid; gap: clamp(72px, 9vw, 128px); }
+/* selected work: two cards a row, the note tucked under each player */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; align-items: start; }
 .proj { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
 .proj[hidden] { display: none; }
 .mini { grid-column: 1 / 9; grid-row: 1; display: block; text-decoration: none; transition: transform .25s ease; }
@@ -337,8 +338,12 @@ button { font: inherit; color: inherit; }
   border-radius: 18px; overflow: hidden; background: var(--paper); color: var(--paper-ink);
   box-shadow: 0 24px 50px -18px rgba(10, 30, 55, .38), 0 1px 3px rgba(10, 30, 55, .1);
 }
-.projects > .proj:nth-child(even) .mini { grid-column: 5 / 13; }
-.projects > .proj:nth-child(even) .memo { grid-column: 1 / 6; margin-left: 0; margin-right: calc(var(--ov) * -1 + 48px); }
+.projects > .proj { display: flex; flex-direction: column; align-items: stretch; }
+.projects .mini { width: 100%; padding-bottom: 18px; }
+.projects .mini-screen { aspect-ratio: 16 / 10; }
+.projects .memo { margin: -16px 16px 0; transform: none; align-self: stretch; }
+/* the year is on the player and the type on the note's tab, so the cards keep role and tools */
+.projects .memo dl > :is(dt, dd):is(:nth-of-type(2), :nth-of-type(4)) { display: none; }
 /* design extras: smaller cards in a grid, the note tucked under each player; the heading is set like "selected work" */
 .experiments { margin-top: clamp(72px, 9vw, 128px); }
 .experiments[hidden] { display: none; }
@@ -432,8 +437,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .deck { flex-direction: column; align-items: stretch; gap: 16px; }
   .hero-copy { text-align: left; order: -1; }
-  .proj, .projects > .proj:nth-child(even) { display: flex; flex-direction: column; align-items: stretch; }
-  .memo, .projects > .proj:nth-child(even) .memo { margin: 14px 0 0; transform: none; align-self: stretch; }
+  .proj { display: flex; flex-direction: column; align-items: stretch; }
+  .memo { margin: 14px 0 0; transform: none; align-self: stretch; }
+  .projects { gap: 48px 24px; }
+  .projects .memo { margin: -16px 16px 0; }
   .soon-row { grid-template-columns: 1fr; gap: 56px; }
   .soon-row .memo { margin: calc(var(--ov) * -.6) 16px 0; }
   .mini { width: 100%; }
@@ -587,4 +594,6 @@ a.mini:active { transform: translateY(0) scale(.992); transition-duration: .08s;
   .work-head .seg { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .work-head .seg::-webkit-scrollbar { display: none; }
   .work-head .seg button { flex: none; white-space: nowrap; padding: 7px 9px; font-size: 13.5px; }
+  .projects { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .projects .memo dl { display: none; }
 }
