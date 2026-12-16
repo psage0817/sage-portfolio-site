@@ -158,8 +158,8 @@ button { font: inherit; color: inherit; }
 .desk { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
 .desk > .wrap { max-width: none; padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
 /* the hero player fills the screen on arrival */
-/* a little shorter than the screen, so the selected work heading shows on arrival */
-.hero-player { display: flex; flex-direction: column; height: calc(86svh - 20px); min-height: 520px; }
+/* a little shorter than the screen, so selected work comes up sooner */
+.hero-player { display: flex; flex-direction: column; height: calc(93svh - 20px); min-height: 530px; }
 .hero-player .screen { flex: 1 1 auto; height: auto; min-height: 0; }
 .hero-player.is-min { height: auto; min-height: 0; }
 .hero-player.is-min .screen { flex: 0 0 0; }
