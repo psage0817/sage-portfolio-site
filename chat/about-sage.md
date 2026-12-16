@@ -9,7 +9,7 @@
 - speaks english and korean fluently.
 - outside design: sings in an a cappella group (washu sensasians), watches video essays, tries new cafes, goes to the beach. always down for new side quests.
 - has a dog named mocha (9) who lives with sage's family in san diego.
-- in sage's words: "my current favorite project is sleep mode, my redesign of ios standby inspired by the korean water clock. i am also pretty happy about this website, although it is constantly updating." (more on sleep mode under projects below: https://sagepark.design/sleep-mode.html)
+- in sage's words: "my current favorite project is sens synth, a synth you play in american sign language that i made for my a cappella group, sensasians. i am also pretty happy about this website, although it is constantly updating." (more on sens synth under projects below: https://sagepark.design/sens-synth.html)
 - upcoming projects:
     - an app for people with small kitchens and small budgets that uses a rewarding system to help them cook heartier, more nutritious meals. it will build off of existing habits such as texting and sending pictures.
     - software that helps people with early onset dementia who experience fading memory and spatial disorientation. the plan is to extend it to a mobile app, an apple watch interface and a meta glasses interface.
@@ -76,7 +76,17 @@
 - next: test with families, a customizable pet avatar, support for every kind of animal, verify the information with vets, widgets and notifications. softspot is an observation journal, not a replacement for a vet.
 - page: https://sagepark.design/softspot.html
 
-### strike magazine stl (editorial design, 2025 to 2026)
+### sens synth (interaction design, 2026)
+- a synth you play in american sign language, made for sage's a cappella group, washu sensasians. design and code by sage, made with figma, react, typescript and claude code.
+- how it works: a webcam and google's mediapipe hand landmarker find 21 points on each hand, in the browser. the left hand signs the asl letters a to g to set the key. the right hand sets the kind of chord: a fist is major, one finger minor, two fingers dominant 7th, three fingers major 7th, an open hand suspended 4th, thumb out minor 7th. leaning the right hand left or right makes it flat or sharp. the asl-to-chord key is sage's own.
+- two modes: play along to songs sensasians has sung since fall 2025, with their chords worked out bar by bar, or free play, to sign along to any song. picking a song works with your hands too: a ring follows your hand, a pinch clicks, and pinky up or down scrolls.
+- the hard parts: telling look-alike letters apart (d and g by the thumb, a and e by where the thumb sits), keeping chords from flickering while the fingers change shape (it waits for both hands to settle), and a pinch that has to hold for three frames so a glitch can't click. everything runs on the laptop: the camera image never leaves the browser, and there's no server.
+- what sage learned: the hardest part was the hand tracking settings. the webcam had trouble telling some letters apart, like a and e, and sometimes read c as d. it took a lot of iteration and testing with other people, because everyone's gestures are slightly different. sage also added different keys to cut down the sharps and flats, after feedback from people in music spaces.
+- what's next: a separate version without the sensasians theming that's just free play, so it stands on its own, and more sound options so it becomes more of an instrument.
+- there's an easter egg: face tracking puts panda ears on you, and making a heart with your hands fills the screen with pandas.
+- page (with the app running live): https://sagepark.design/sens-synth.html
+
+### strike magazine stl (editorial design, design extra, 2025 to 2026)
 - see experience above. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
 
 ### sleep mode (design extra, 2026)

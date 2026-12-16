@@ -1,0 +1,152 @@
+/* sens.css: the sens synth project page, on top of aero.css, case.css and softspot.css
+   (it borrows the notepad). The hero plays the screen recording; further down, the asl key, a diagram
+   of the hand landmarks, the build notes, looping clips, and the real app running live in a window. */
+:root { --sens: #B09DD8; --sens-ink: #1A1620; }
+
+/* ---------- the hero: the recording ---------- */
+.sens-hero { position: relative; display: block; padding: 0; background: #0C0B10; overflow: hidden; }
+.sens-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.title-row img.panda { border-radius: 50%; box-shadow: 0 6px 16px -6px rgba(20, 18, 60, .5), 0 0 0 2px #fff; }
+.sound-btn[aria-pressed="true"] { color: #fff; background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,calc(.75*var(--gloss))) 0 36%, rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 85%, color-mix(in oklab, var(--accent) 60%, white), var(--accent) 55%, color-mix(in oklab, var(--accent) 70%, #021827)); }
+.sound-btn .ico-on { display: none; }
+.sound-btn[aria-pressed="true"] .ico-on { display: block; }
+.sound-btn[aria-pressed="true"] .ico-off { display: none; }
+
+/* ---------- overview ---------- */
+.sn-overview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center; }
+.sn-overview .memo { grid-column: auto; grid-row: auto; margin: 0; transform: none; }
+.sn-overview .np-paper p:last-child { margin-bottom: 0; }
+
+/* ---------- how you play: three windows ---------- */
+.sn-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; align-items: start; }
+.sn-how .viewer { margin: 0; }
+.sn-how .screen { aspect-ratio: 1280 / 644; height: auto; }
+.sn-how .screen img, .sn-how .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sn-card { padding: 12px 16px 16px; color: var(--ink-on-chrome); }
+.sn-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.sn-card .sn-h-next { margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.sn-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.sn-card ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.sn-card li { padding: 6px 0; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.sn-card li b { color: var(--ink); font-weight: 500; }
+/* the ASL hand drawings from the app, as masks, so they take any colour */
+.hand { display: block; width: var(--hs, 40px); height: var(--hs, 40px); background: currentColor; -webkit-mask: var(--hand) center / contain no-repeat; mask: var(--hand) center / contain no-repeat; }
+/* the url sits here, not in the page, so it resolves from this stylesheet */
+.h-A { --hand: url(../img/sens/hands/A.svg); }
+.h-B { --hand: url(../img/sens/hands/B.svg); }
+.h-C { --hand: url(../img/sens/hands/C.svg); }
+.h-D { --hand: url(../img/sens/hands/D.svg); }
+.h-E { --hand: url(../img/sens/hands/E.svg); }
+.h-F { --hand: url(../img/sens/hands/F.svg); }
+.h-G { --hand: url(../img/sens/hands/G.svg); }
+
+/* ---------- the easter egg: the photo, and a few texts beside it ---------- */
+.sn-extra { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; margin-top: 40px; align-items: center; }
+.sn-extra .viewer { margin: 0; }
+.sn-extra .screen { aspect-ratio: 1280 / 644; height: auto; }
+.sn-extra .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chat.egg { margin: 0; }
+.chat.egg .bubble { max-width: 100%; }
+
+/* ---------- try it live ---------- */
+.live { margin-top: 36px; }
+.live-screen { height: auto; aspect-ratio: 16 / 10; max-height: 78vh; width: auto; background: var(--sens); }
+.live-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--sens); }
+.live-off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: var(--sens-ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.04)), var(--sens); transition: opacity .3s ease; }
+.live-off img { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 10px 24px -10px rgba(20, 10, 40, .5); }
+.live-off h3 { margin: 4px 0 0; font: 600 clamp(22px, 2.4vw, 32px)/1.15 var(--sans); letter-spacing: -.02em; }
+.live-off p { margin: 0; max-width: 36ch; font-size: 15px; line-height: 1.5; opacity: .8; }
+.live-off .orb.big { --s: 64px; }
+.live.on .live-off { opacity: 0; pointer-events: none; }
+.live .statusbar .sep { flex: 1; }
+
+@media (max-width: 900px) {
+  .sn-overview, .sn-how, .sn-extra { grid-template-columns: 1fr; }
+  .live-screen { aspect-ratio: 3 / 4; }
+}
+
+/* try it out: plain underlined text */
+.try-link { font-size: 14.5px; font-weight: 500; color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .try-link:hover { text-decoration-thickness: 2px; } }
+/* a taller hit area than it looks, for thumbs */
+.memo .try-link { display: inline-block; margin-top: 4px; padding: 10px 0; touch-action: manipulation; }
+
+/* ---------- why sign language: the asl key ---------- */
+.sec > .col > p.sn-lead { margin: 0 0 16px; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(22px, 2.1vw, 28px); line-height: 1.35; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
+.asl-key { margin-top: 36px; }
+.asl-screen { height: auto; padding: clamp(20px, 3vw, 36px) clamp(14px, 2.4vw, 32px); background: var(--sens-ink); }
+.asl-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 16px); margin: 0; padding: 0; list-style: none; }
+.asl-row li { display: grid; justify-items: center; gap: 10px; padding: 14px 4px 12px; border-radius: 12px; color: #E9DEFF; background: rgba(255,255,255,.04); }
+.asl-row .hand { --hs: clamp(38px, 6.2vw, 84px); }
+.asl-row b { font: 600 clamp(15px, 1.5vw, 20px)/1 var(--sans); }
+.asl-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.asl-notes > div { padding: 16px 18px 18px; color: var(--ink-on-chrome); }
+.asl-notes > div + div { border-left: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.asl-notes h3, .track-copy h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.asl-notes p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+
+/* ---------- how it sees your hands: the 21 points, and the path to the sound ---------- */
+.track { margin-top: 36px; }
+.track-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.track-screen { height: auto; display: grid; place-items: center; padding: 18px; background: var(--sens-ink); }
+.skel { width: min(100%, 280px); height: auto; overflow: visible; }
+.skel .bones path, .skel path.bones { fill: none; stroke: rgba(233, 222, 255, .34); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.skel path.bones.on { stroke: var(--sens); stroke-width: 3.2; }
+.skel .pts circle { fill: rgba(233, 222, 255, .8); }
+.skel .pts.on circle { fill: var(--sens); }
+.skel .pts.hot circle { fill: #FFD27A; }
+.skel .touch { fill: none; stroke: #FFD27A; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.skel .palm-len { fill: none; stroke: rgba(233, 222, 255, .55); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
+.skel .nums text { fill: rgba(233, 222, 255, .8); font: 600 12px/1 var(--sans); }
+.track-copy { padding: clamp(18px, 2.4vw, 28px); color: var(--ink-on-chrome); align-self: center; }
+.track-copy p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.legend { margin: 16px 0; padding: 0; list-style: none; }
+.legend li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); font-size: 14.5px; color: var(--ink-2); }
+.legend li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+.legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* camera to sound: steps joined by arrows, in the window's bottom bar */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin: 0; padding: 12px 16px 14px; list-style: none; font-size: 13.5px; line-height: 1.35; color: var(--ink-on-chrome); counter-reset: step; }
+.flow li { display: flex; align-items: center; }
+.flow li + li::before { content: ""; width: 26px; height: 10px; margin: 0 8px; flex: none; background: currentColor; opacity: .5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 5h22M19 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 5h22M19 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---------- the hard parts: a numbered build log in the notepad ---------- */
+.buildlog { margin-top: 36px; }
+.log { margin: 0; padding: 0; list-style: none; counter-reset: log; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 44px); }
+.log li { counter-increment: log; position: relative; padding: 16px 0 16px 2.4em; border-top: 1px solid color-mix(in oklab, var(--paper-2) 20%, transparent); }
+.log li:nth-child(-n+2) { border-top: 0; padding-top: 2px; }
+.log li::before { content: counter(log, decimal-leading-zero); position: absolute; left: 0; top: 18px; color: var(--accent-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.log li:nth-child(-n+2)::before { top: 4px; }
+.log h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: var(--paper-ink); }
+.np-paper .log p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+
+/* ---------- testing: what people said ---------- */
+.chat.said { margin: 0; }
+.chat.said .bubble { max-width: 100%; }
+
+@media (max-width: 900px) {
+  .track-body { grid-template-columns: 1fr; }
+  .skel { width: auto; max-width: 100%; height: 300px; }
+  .asl-notes { grid-template-columns: 1fr; }
+  .asl-notes > div + div { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--chrome-edge) 22%, transparent); }
+  .asl-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .log { grid-template-columns: 1fr; }
+  .log li:nth-child(2) { border-top: 1px solid color-mix(in oklab, var(--paper-2) 20%, transparent); padding-top: 16px; }
+  .log li:nth-child(2)::before { top: 18px; }
+  .reflect { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .flow { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .flow li + li::before { width: 10px; height: 18px; margin: 0 10px 0 2px; transform: none;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 1v14M1 11l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 1v14M1 11l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .flow li { padding-left: 0; }
+  .flow li:first-child { padding-left: 22px; }
+}
+
+/* what's next: room between the steps */
+.reflect .nlist li { padding: 12px 0; }
+.reflect .nlist li:first-child { padding-top: 2px; }
+.reflect .nlist li:last-child { padding-bottom: 2px; }

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sens synth</title>
+<meta name="description" content="sens synth: a synth you play in American Sign Language. MediaPipe hand tracking follows both hands in the browser, and the ASL letters A to G become chords from WashU Sensasians songs. Designed and built by Sage Park.">
+<script>
+  // Apple devices get SF Pro, their system font; everything else gets Satoshi
+  try { if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || /iPhone|iPad|Macintosh/.test(navigator.userAgent)) document.documentElement.classList.add('apple'); } catch (e) {}
+</script>
+<script>
+  // day or night: what the window on the home page showed in the last few hours, otherwise this device's clock
+  (function () {
+    var th = null;
+    try { var o = JSON.parse(localStorage.getItem('sp-theme')); if (o && Date.now() - o.t < 6 * 3600e3) th = o.v; } catch (e) {}
+    if (!th) { var h = new Date().getHours(); th = h >= 19 || h < 6 ? 'night' : 'day'; }
+    document.documentElement.setAttribute('data-theme', th);
+  })();
+</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<!-- Satoshi, from Fontshare (free for personal and commercial use) -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="stylesheet" href="css/softspot.css">
+<link rel="stylesheet" href="css/sens.css">
+<!-- Vercel Web Analytics -->
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body>
+
+<div class="desk" id="top">
+  <div class="wrap">
+    <section class="case-player chrome" aria-label="sens synth">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">sens synth · s.park media player</span></div>
+      <div class="menubar">
+        <nav aria-label="Main"><a href="index.html#work">work</a><a href="about.html">about</a><a href="#contact">contact</a><button type="button" class="nav-ask" data-ask hidden>ask<span class="wide-only"> sage</span></button></nav>
+        <a class="back" href="index.html#work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>all work</a>
+      </div>
+      <!-- the screen recording: signing chords, then a heart for the panda burst. It plays muted on its own; the sound button turns the synth on -->
+      <div class="screen case-screen sens-hero">
+        <video data-hero-video src="video/sens-video.mp4" poster="img/sens/video-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of sens synth: Sage learns how to pick a song, picks Cruel Angel’s Thesis and signs its chords, then switches to free play and signs D, G minor and G sus 4, and finally makes a heart with her hands and pandas fill the screen"></video>
+      </div>
+      <div class="transport">
+        <div class="seek">
+          <span class="lbl" data-cur>0:00</span>
+          <input class="range" type="range" min="0" max="1000" step="1" value="0" data-vseek aria-label="Seek the recording">
+          <span class="lbl" data-dur>1:23</span>
+        </div>
+        <div class="deck">
+          <div class="btns">
+            <button class="orb" type="button" data-vrestart aria-label="Play the recording from the start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+            <button class="orb big" type="button" data-vplay aria-pressed="false" aria-label="Play or pause the recording"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+            <button class="orb sound-btn" type="button" data-sound aria-pressed="false" aria-label="Sound"><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+          </div>
+          <div class="hero-copy">
+            <div class="title-row"><h1>sens synth</h1><img class="panda" src="img/sens/panda.webp" alt="The Sensasians panda" width="256" height="256"></div>
+            <p class="sub">a synth you play in american sign language. your webcam follows both hands, and the letters a to g become chords.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="case-layout wrap">
+<aside class="side" data-title="sens synth" data-sub="case study" aria-label="Project sections"></aside>
+<main class="case">
+  <section class="sec" id="s-intro" data-name="overview" data-icon="doc" aria-label="Overview">
+    <div class="sn-overview">
+      <div class="notepad chrome">
+        <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">idea.txt · s.park notepad</span></div>
+        <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+        <div class="np-paper">
+          <p class="np-big">what if you could play a song by signing it?</p>
+          <p>sens synth turns the asl letters A–G into chords. your left hand signs the key, your right hand picks the kind of chord, and a synth in the browser plays it. the songs are the ones my a cappella group, sensasians, has sung at concerts and competitions since fall 2025, with their chords worked out bar by bar so you can play along. there’s also a free play mode, so you can sign along to whatever song you like.</p>
+          <p>a webcam and google’s mediapipe find the points of both hands. the asl-to-chord key is mine: i decided on it and wrote it.</p>
+        </div>
+      </div>
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div>
+        <div class="memo-body">
+          <h2 class="memo-h">sens synth</h2>
+          <dl><dt>what</dt><dd>webcam hand tracking synth and passion project</dd><dt>for</dt><dd>WashU Sensasians</dd><dt>my role</dt><dd>design and code</dd><dt>made with</dt><dd>Figma, React, TypeScript, Claude Code</dd><dt>hand tracking</dt><dd>MediaPipe Hand Landmarker, 21 points per hand</dd><dt>runs</dt><dd>in the browser; the camera never leaves your laptop</dd><dt>year</dt><dd>2026</dd></dl>
+          <a class="try-link" href="https://psage0817.github.io/sens-synth/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sens synth in a new tab)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-asl" data-name="why asl" data-icon="heart" aria-labelledby="h-asl">
+    <div class="col">
+      <h2 id="h-asl">why sign language</h2>
+    </div>
+    <div class="asl-key chrome">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">asl key · the letters are the notes</span></div>
+      <div class="screen asl-screen">
+        <ol class="asl-row" aria-label="The ASL letters A to G">
+          <li><i class="hand h-A" aria-hidden="true"></i><b>A</b></li><li><i class="hand h-B" aria-hidden="true"></i><b>B</b></li><li><i class="hand h-C" aria-hidden="true"></i><b>C</b></li><li><i class="hand h-D" aria-hidden="true"></i><b>D</b></li><li><i class="hand h-E" aria-hidden="true"></i><b>E</b></li><li><i class="hand h-F" aria-hidden="true"></i><b>F</b></li><li><i class="hand h-G" aria-hidden="true"></i><b>G</b></li>
+        </ol>
+      </div>
+      <div class="asl-notes">
+        <div><h3>the sign is the note</h3><p>the letters a to g already name the notes, so there’s nothing new to memorize. sign a and you hear a.</p></div>
+        <div><h3>the real handshapes</h3><p>the app reads letters the way they’re fingerspelled, not a simplified version made easier for a camera. i tuned it on about 11,000 photos of real hands signing a to g.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-track" data-name="hand tracking" data-icon="camera" aria-labelledby="h-track">
+    <div class="col">
+      <h2 id="h-track">how it sees your hands</h2>
+      <p>mediapipe’s hand landmarker finds 21 points on each hand, on every camera frame, right in the browser. it doesn’t know what a d or a major chord is. that part is mine: rules that read those points and decide what you meant.</p>
+    </div>
+    <div class="track chrome">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">hand landmarker · reading a d</span></div>
+      <div class="track-body">
+        <div class="screen track-screen">
+          <svg class="skel" viewBox="64 66 162 292" role="img" aria-label="The 21 hand landmarks for the letter D: the index finger points up, the other fingers curl, and the thumb tip touches the middle fingertip">
+            <path class="palm-len" d="M150 332 L146 196"/>
+            <g class="bones"><path d="M150 332 L112 300 L88 266 L96 238 L121 219"/><path d="M150 332 L116 202"/><path d="M116 202 L146 196 L176 204 L200 220 L150 332"/><path d="M146 196 L151 166 L144 190 L130 213"/><path d="M176 204 L179 174 L172 196 L161 213"/><path d="M200 220 L203 193 L196 210 L187 222"/></g>
+            <path class="bones on" d="M116 202 L111 152 L108 116 L106 82"/>
+            <g class="pts"><circle cx="150" cy="332" r="5"/><circle cx="112" cy="300" r="4"/><circle cx="88" cy="266" r="4"/><circle cx="96" cy="238" r="4"/><circle cx="116" cy="202" r="4"/><circle cx="146" cy="196" r="4"/><circle cx="176" cy="204" r="4"/><circle cx="200" cy="220" r="4"/><circle cx="151" cy="166" r="4"/><circle cx="144" cy="190" r="4"/><circle cx="179" cy="174" r="4"/><circle cx="172" cy="196" r="4"/><circle cx="161" cy="213" r="4"/><circle cx="203" cy="193" r="4"/><circle cx="196" cy="210" r="4"/><circle cx="187" cy="222" r="4"/></g>
+            <g class="pts on"><circle cx="111" cy="152" r="4"/><circle cx="108" cy="116" r="4"/><circle cx="106" cy="82" r="5.5"/></g>
+            <circle class="touch" cx="125.5" cy="216" r="13"/>
+            <g class="pts hot"><circle cx="121" cy="219" r="5"/><circle cx="130" cy="213" r="5"/></g>
+            <g class="nums" aria-hidden="true"><text x="162" y="348">0</text><text x="92" y="80">8</text><text x="84" y="226">4</text><text x="140" y="232">12</text><text x="128" y="186">9</text></g>
+          </svg>
+        </div>
+        <div class="track-copy">
+          <p>a d, as the app reads it: the index finger reaches well past its knuckle, and the thumb tip touches the middle finger. the other fingers can do what they like, because people don’t curl them the same way.</p>
+          <ul class="legend">
+            <li><b>8</b><span>the index tip, past its knuckle</span></li>
+            <li><b>4 + 12</b><span>the thumb tip touching the middle finger</span></li>
+            <li><b>0 to 9</b><span>one palm length, the ruler for every distance</span></li>
+          </ul>
+          <p>every distance is measured in palm lengths along the hand’s own direction, so a hand that’s tilted, turned or farther from the camera still reads the same.</p>
+        </div>
+      </div>
+      <ol class="flow" aria-label="From the camera to the sound">
+        <li>webcam</li><li>21 points per hand</li><li>left hand: the letter<br>right hand: the chord and the lean</li><li>wait for both hands to settle</li><li>the chord, through a web audio synth</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="s-build" data-name="the hard parts" data-icon="bulb" aria-labelledby="h-build">
+    <div class="col">
+      <h2 id="h-build">the hard parts</h2>
+      <p>a webcam sees a flat picture of a hand that never stops moving. most of the work was deciding when to believe it.</p>
+    </div>
+    <div class="notepad chrome buildlog">
+      <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">build-notes.txt · s.park notepad</span></div>
+      <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+      <div class="np-paper">
+        <ol class="log">
+          <li><h3>letters that look alike</h3><p>seen flat, d and g are both one finger out. the app tells them apart by the thumb: touching the middle finger is a d, lying along the index is a g. a and e are both closed hands, so it checks where the thumb is: beside the index for a, tucked under the fingers for e.</p></li>
+          <li><h3>chords that flicker on the way</h3><p>going from c to g, your fingers pass through other letters for a frame or two, and those used to sound. now the app watches how fast your fingers move against your palm, holds the chord while they’re moving, and only changes once both hands have settled, about a tenth of a second later.</p></li>
+          <li><h3>counting, not exact shapes</h3><p>the right hand counts raised fingers, so a bent ring finger or spread fingers still read right. a finger halfway up keeps the last chord until it decides. a fist with the thumb out is a minor 7th.</p></li>
+          <li><h3>sharps and flats without flicker</h3><p>lean your right hand about 25 degrees for a sharp or a flat. to undo it you have to come back past 14 degrees, so a hand resting near the line doesn’t flip between the two.</p></li>
+          <li><h3>a click you can trust</h3><p>pinching your thumb and index finger clicks, because fingertips touching is easy for a webcam to see and pushing toward the screen isn’t. the pinch has to hold for three frames, so a glitch can’t click, and the cursor is smoothed so it’s steady when you move slowly and keeps up when you move fast.</p></li>
+          <li><h3>scrolling without a swipe</h3><p>in the air, a swipe and your hand coming back look the same. so scrolling is a still pose instead: point your pinky up or down, and hold it to keep going.</p></li>
+          <li><h3>nothing leaves your laptop</h3><p>the tracking models ship with the app and run on your graphics card, or the processor if they can’t. the camera image never leaves the browser, and there’s no server.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-play" data-name="how you play" data-icon="play" aria-labelledby="h-play">
+    <div class="col">
+      <h2 id="h-play">how you play</h2>
+      <p>the camera follows both hands. sign the letter with your left hand and sign the modifier with your right.</p>
+    </div>
+    <div class="sn-how">
+      <figure class="viewer chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">both hands · the chord</span></div>
+        <div class="screen"><video class="clip" data-clip src="video/sens-letters.mp4" poster="img/sens/letters.webp" muted loop playsinline preload="none" aria-label="Free play: the left hand signs D, E, F and G, then holds G while the right hand changes the chord to G minor, G7, G major 7, G minor 7 and G sus 4, leaning for G sharp"></video></div>
+        <div class="sn-card">
+          <h3>sign the letter</h3>
+          <p>sign asl letter notes with your left hand and modify them with your right.</p>
+          <ul><li><b>a fist</b>: major</li><li><b>one finger</b>: minor</li><li><b>two fingers</b>: dominant 7th</li><li><b>three fingers</b>: major 7th</li><li><b>an open hand</b>: suspended 4th</li><li><b>thumb out</b>: minor 7th</li><li><b>lean left or right</b>: flat or sharp</li></ul>
+        </div>
+      </figure>
+      <figure class="viewer chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">picking a song</span></div>
+        <div class="screen"><video class="clip" data-clip src="video/sens-picking.mp4" poster="img/sens/picking.webp" muted loop playsinline preload="none" aria-label="Checking off the three gestures in how to pick a song, then scrolling the song list with a pinky and pinching Cruel Angel’s Thesis"></video></div>
+        <div class="sn-card">
+          <h3>pick one of our songs to learn!</h3>
+          <ul><li><b>move</b>: a ring follows your hand</li><li><b>pinch</b>: thumb and index finger to click</li><li><b>pinky up or down</b>: scroll the song list</li></ul>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="s-live" data-name="try it live" data-icon="view" aria-labelledby="h-live">
+    <div class="col">
+      <h2 id="h-live">try it live</h2>
+    </div>
+    <div class="live chrome" data-live>
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">sens synth · live</span></div>
+      <div class="screen live-screen">
+        <div class="live-off">
+          <img src="img/sens/panda.webp" alt="" width="256" height="256">
+          <p>switch it on to load the app here. it asks for your camera before it uses it, and the hand tracking runs in your browser.</p>
+          <button class="orb big" type="button" data-live-on aria-label="Switch on sens synth"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+      </div>
+      <div class="statusbar">
+        <a href="https://psage0817.github.io/sens-synth/" target="_blank" rel="noopener">open it in a new tab ↗</a>
+        <span class="sep"></span>
+        <button class="text-btn" type="button" data-live-fs>full screen</button>
+        <button class="text-btn" type="button" data-live-off hidden>switch off</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-egg" data-name="one more thing" data-icon="paw" aria-labelledby="h-egg">
+    <div class="col">
+      <h2 id="h-egg">one more thing</h2>
+      <p>mediapipe’s face tracking runs alongside, a few times a second, only to put panda ears on you.</p>
+    </div>
+    <div class="sn-extra">
+      <figure class="viewer chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">easter egg · sens synth</span></div>
+        <div class="screen"><video class="clip" data-clip src="video/sens-hearts.mp4" poster="img/sens/hearts-start.webp" muted loop playsinline preload="none" aria-label="Making a heart with both hands while wearing panda ears; panda badges fall and pile up until they fill the screen"></video></div>
+      </figure>
+      <div class="chat egg">
+        <div><span class="sender">sens synth</span><div class="bubble them">psst. look at the camera</div></div>
+        <div><div class="bubble them">ur a sens panda now!</div></div>
+        <div><div class="bubble them">make a heart with your hands and look what happens</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-reflect" data-name="reflection" data-icon="clock" aria-labelledby="h-reflect">
+    <div class="col">
+      <h2 id="h-reflect">looking back</h2>
+    </div>
+    <div class="reflect">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>what i learned</div>
+        <div class="memo-body">
+          <p class="memo-lead">the hardest part to get right was the hand tracking settings. the webcam had a harder time telling certain letters apart, like A and E, and it kept reading C as D at times. getting this right took a lot of iteration and testing, not only with myself but with others too, because everyone’s gestures are slightly different.</p>
+          <p>i also added different keys to cut down the sharps and flats you have to sign when playing a song, since that was feedback i got from people in music spaces who tried it.</p>
+        </div>
+      </div>
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>what’s next</div>
+        <div class="memo-body">
+          <ul class="nlist">
+            <li>1. i’d like to make a separate version without the sensasians theming that’s just the free play mode. that way it becomes a neutral website that can stand on its own.</li>
+            <li>2. i’m planning to add more sound options too, so the website becomes more of an instrument.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- up next -->
+  <a class="upnext chrome" href="sleep-mode.html">
+    <span class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">up next · s.park media player</span></span>
+    <span class="upnext-bar">
+      <span class="orb big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <img src="img/wake/icon.webp" alt="" width="120" height="120">
+      <span class="upnext-t"><b>sleep mode</b><span>design extra</span></span>
+      <span class="back">see the project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+</main>
+</div>
+
+  <section class="lobby wrap" id="contact" aria-labelledby="hi-title">
+    <h2 class="sr-only" id="hi-title">let’s say hi</h2>
+    <div class="hi-grid">
+      <!-- a paint window: "let's say hi" is written on in my handwriting, then anyone can draw on it -->
+      <div class="paint chrome" data-paint>
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">untitled · s.park paint</span></div>
+        <div class="paint-body">
+          <div class="tools" role="toolbar" aria-label="Drawing tools"><button class="tool" type="button" data-tool="pencil" aria-pressed="true" aria-label="pencil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#F7C64A" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#F1D9B5" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l.5-1.9 1.4 1.4z" fill="#2B2B2B"/><path d="M14.4 6.2l3.4 3.4" stroke="#E07B8A" stroke-width="2.4"/></svg></button><button class="tool" type="button" data-tool="brush" aria-pressed="false" aria-label="brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 10.5 20 4a1.4 1.4 0 0 1 2 2l-6.5 6.5z" fill="#B07A45" stroke="#6E4520" stroke-width=".8"/><path d="M12.6 11.4l2 2-1.2 1.2-2-2z" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><path d="M11.2 12.8l2 2c-.6 2.9-2.8 5-6.9 5.4-.8.1-1.6-.3-1.3-.9 1.3-2.4 1.1-5.1 6.2-6.5z" fill="#1F3A93" stroke="#14275F" stroke-width=".7"/></svg></button><button class="tool" type="button" data-tool="spray" aria-pressed="false" aria-label="spray"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="9" width="8" height="12.5" rx="2" fill="#E0412F" stroke="#8E2117" stroke-width=".8"/><rect x="7.6" y="6" width="4.8" height="3.4" rx=".8" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><rect x="6.6" y="12" width="6.8" height="4" fill="#fff" opacity=".85"/><g fill="#1F3A93"><circle cx="17" cy="5" r=".9"/><circle cx="19.5" cy="7" r=".9"/><circle cx="18" cy="9" r=".9"/><circle cx="20.5" cy="4" r=".7"/><circle cx="21" cy="9.6" r=".7"/></g></svg></button><button class="tool" type="button" data-tool="eraser" aria-pressed="false" aria-label="eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 15.4 13 6a1.8 1.8 0 0 1 2.5 0l4.4 4.4a1.8 1.8 0 0 1 0 2.5L12.8 20H8.2z" fill="#F5A9BE" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M3.6 15.4 8.2 20h4.6l2.1-2.1-6.6-6.6z" fill="#F2F4F7" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M8 20h12" stroke="#7C8088" stroke-width="1" stroke-linecap="round"/></svg></button><span class="gap" aria-hidden="true"></span><button class="tool" type="button" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H15a5 5 0 0 1 0 10h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 3.5 5.8 7l3.7 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tool" type="button" data-act="clear" aria-label="Clear the canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="#fff" stroke="#5E7C98" stroke-width=".9"/><path d="M14 3.5v4h4" fill="#E3EAF1" stroke="#5E7C98" stroke-width=".9" stroke-linejoin="round"/><path d="m9 12 5 5m0-5-5 5" stroke="#E0412F" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+          <div class="paper"><canvas aria-label="A drawing canvas with “let’s say hi” handwritten on it. Draw on it with your mouse or finger."></canvas></div>
+        </div>
+        <div class="palette" role="group" aria-label="Colours"><span class="cur" aria-hidden="true"><i></i></span><div class="swatches-row"><button class="sw" type="button" data-c="#1A1A1A" aria-label="black" aria-pressed="false"></button><button class="sw" type="button" data-c="#1F3A93" aria-label="ink blue" aria-pressed="true"></button><button class="sw" type="button" data-c="#1A9FDB" aria-label="sky blue" aria-pressed="false"></button><button class="sw" type="button" data-c="#5DB83D" aria-label="green" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFC93C" aria-label="yellow" aria-pressed="false"></button><button class="sw" type="button" data-c="#F2A33A" aria-label="orange" aria-pressed="false"></button><button class="sw" type="button" data-c="#E0412F" aria-label="red" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFFFFF" aria-label="white" aria-pressed="false"></button><button class="sw" type="button" data-c="#7C8088" aria-label="grey" aria-pressed="false"></button><button class="sw" type="button" data-c="#8A5E34" aria-label="brown" aria-pressed="false"></button><button class="sw" type="button" data-c="#F5A9BE" aria-label="pink" aria-pressed="false"></button><button class="sw" type="button" data-c="#9DA8F5" aria-label="periwinkle" aria-pressed="false"></button><button class="sw" type="button" data-c="#9FE0C4" aria-label="mint" aria-pressed="false"></button><button class="sw" type="button" data-c="#9CD3EA" aria-label="pale blue" aria-pressed="false"></button></div></div>
+        <div class="statusbar"><span data-hint>pencil: drag to draw</span><span data-xy></span></div>
+      </div>
+      <div class="hi-side">
+        <div class="memo hi-memo">
+          <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>contact</div>
+          <div class="memo-body">
+            <a class="email" href="mailto:sagespark19@gmail.com">sagespark19@gmail.com</a>
+            <div class="cta">
+              <a class="pill primary" href="mailto:sagespark19@gmail.com">email me</a>
+              <a class="pill" href="https://www.linkedin.com/in/sage-park-422842282/" target="_blank" rel="noopener">linkedin</a>
+              <a class="pill" href="#contact">instagram</a>
+            </div>
+          </div>
+        </div>
+        <!-- my playlist, as its own little player -->
+        <div class="np chrome">
+          <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">now playing · s.park media player</span></div>
+          <div class="np-body">
+            <div class="vinyl" aria-hidden="true"><div class="rec"></div><div class="arm"></div></div>
+            <div>
+              <strong class="pl-name">s.park record</strong>
+              <span class="pl-sub">21 songs · made for this site</span>
+            </div>
+          </div>
+          <div class="transport" data-juke aria-label="My playlist">
+            <div class="seek">
+              <span class="lbl" data-pl-time>0:00</span>
+              <div class="pl-bar" aria-hidden="true"><i></i></div>
+              <span class="lbl" data-pl-dur>0:30</span>
+            </div>
+            <div class="deck">
+              <div class="btns">
+                <button class="orb" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+                <button class="orb big" type="button" data-record aria-pressed="false" aria-label="Play or pause the playlist"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+                <button class="orb" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 sage park</span>
+    <span>designed in figma, [built with claude code]</span>
+    <a href="#top">back to the top</a>
+  </div>
+</footer>
+
+<!-- the dock: prev / next part and your place in the case study -->
+<div class="dock chrome" aria-label="Case study progress">
+  <div class="btns">
+    <button class="orb" type="button" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="orb" type="button" data-step="1" aria-label="Next part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+  </div>
+  <div class="info"><span><b class="chapter" data-chapter>try it here</b></span><span class="pl-bar dock-bar" aria-hidden="true"><i data-progress></i></span></div>
+  <span class="count" data-count>1 / 6</span>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* the start menu: what's in it on this page */
+  window.SPMenu = [
+    { label: 'work', key: 'w', icon: 'folder', sub: [
+      { label: 'invetty', icon: 'img:img/invetty-logo.webp', href: 'invetty.html', note: 'case study' },
+      { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
+      { label: 'sens synth', icon: 'img:img/sens/panda.webp', href: '#top', current: true },
+      'sep',
+      { label: 'sleep mode', icon: 'img:img/wake/icon.webp', href: 'sleep-mode.html', note: 'design extra' },
+      { label: 'strike magazine stl', icon: 'img:img/strike/social/avatar.webp', href: 'strike.html', note: 'design extra' },
+      'sep',
+      { label: 'all work', icon: 'folder', href: 'index.html#work' } ] },
+    { label: 'this project', key: 's', icon: 'doc', sub: [
+      { label: 'overview', icon: 'doc', href: '#s-intro' },
+      { label: 'why asl', icon: 'heart', href: '#s-asl' },
+      { label: 'hand tracking', icon: 'camera', href: '#s-track' },
+      { label: 'the hard parts', icon: 'bulb', href: '#s-build' },
+      { label: 'how you play', icon: 'play', href: '#s-play' },
+      { label: 'try it live', icon: 'view', href: '#s-live' } ] },
+    { label: 'open sens synth', key: 'l', icon: 'play', href: 'https://psage0817.github.io/sens-synth/', external: true },
+    { label: 'about', key: 'a', icon: 'person', href: 'about.html' },
+    { label: 'playlist', key: 'p', icon: 'music', href: '#contact' },
+    { label: 'contact', key: 'c', icon: 'mail', sub: [
+      { label: 'email me', icon: 'mail', href: 'mailto:sagespark19@gmail.com' },
+      { label: 'copy my email', icon: 'copy', action: 'copy-email' },
+      { label: 'linkedin', icon: 'case', href: 'https://www.linkedin.com/in/sage-park-422842282/', external: true },
+      { label: 'instagram', icon: 'camera', href: '#contact' } ] },
+    { label: 'ask sagebot', key: 'g', icon: 'chat', action: 'ask', note: 'ai' },
+    'sep',
+    { label: 'home', key: 'h', icon: 'home', href: 'index.html' },
+    { label: 'back to the top', key: 'b', icon: 'up', href: '#top' }
+  ];
+  window.SPMenuActions = {
+    'ask': function () { if (window.SPAsk) SPAsk.open(document.querySelector('.start-btn')); },
+    'copy-email': function () {
+      var t = function () { if (window.SP) SP.toast('copied sagespark19@gmail.com'); };
+      try { navigator.clipboard.writeText('sagespark19@gmail.com').then(t, function () { if (window.SP) SP.toast('sagespark19@gmail.com'); }); } catch (e) {}
+    }
+  };
+</script>
+<script src="js/ask.js"></script>
+<script src="js/startmenu.js"></script>
+<script src="js/sayhi.js"></script>
+<script src="js/aero.js"></script>
+<script src="js/player.js"></script>
+<script src="js/case.js"></script>
+<script src="js/sens.js"></script>
+</body>
+</html>
