@@ -9,7 +9,7 @@
 - speaks english and korean fluently.
 - outside design: sings in an a cappella group (washu sensasians), watches video essays, tries new cafes, goes to the beach. always down for new side quests.
 - has a dog named mocha (9) who lives with sage's family in san diego.
-- in sage's words: "my current favorite project is sleep mode, my redesign of ios standby inspired by the korean water clock. i am also pretty happy about this website, although it is constantly updating." (more on sleep mode under projects below: https://sagepark.design/sleep-mode.html)
+- in sage's words: "my current favorite project is sens synth, a synth you play in american sign language that i made for my a cappella group, sensasians. i am also pretty happy about this website, although it is constantly updating." (more on sens synth under projects below: https://sagepark.design/sens-synth.html)
 - upcoming projects:
     - an app for people with small kitchens and small budgets that uses a rewarding system to help them cook heartier, more nutritious meals. it will build off of existing habits such as texting and sending pictures.
     - software that helps people with early onset dementia who experience fading memory and spatial disorientation. the plan is to extend it to a mobile app, an apple watch interface and a meta glasses interface.
