@@ -348,7 +348,7 @@ button { font: inherit; color: inherit; }
 .exp-card { display: flex; flex-direction: column; align-items: stretch; }
 .exp-card .mini { padding-bottom: 10px; }
 .exp-card .mini-screen { aspect-ratio: 16 / 10; border-radius: 4px; background: #0C0B10; }
-.exp-card .mini-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exp-card .mini-screen video, .exp-card .mini-screen img, .mini-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .exp-card .memo { margin: calc(var(--ov) * -.6) 16px 0; transform: none; }
 .exp-card .memo h3 { font-size: 22px; }
 .exp-card .memo p { font-size: 15px; }
