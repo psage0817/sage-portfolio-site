@@ -59,6 +59,7 @@
 - persona: livia, mid-20s, newly employed, diagnosed at 14, invited to a team lunch with senior leaders.
 - concept: compared three and chose "what's not good", like when's good but for food. each guest marks foods, ingredients and preparation methods that don't work for them (including cross-contamination, shared utensils, cooking surfaces); the host gets a filtered list that works for everyone; answers are anonymous.
 - testing changed the design: going became the obvious button on the invitation; the dietary questionnaire went from a flat list to grouped choices with search; the events home got a five-icon menu with create event at the top.
+- outcome: the team presented the final design to their professors at the end of the course, and the response was great overall. there was no written feedback sheet, so don't quote grades or specific comments.
 - set in ubuntu and dm sans.
 - what sage learned: the host side wasn't as intuitive as assumed; the most important information has to be impossible to miss (the first tester skipped the celiac alert); clear structure beats a long flat list.
 - next: test with a larger, more varied group; support restrictions beyond celiac.
@@ -87,7 +88,7 @@
 - page (with the app running live): https://sagepark.design/sens-synth.html
 
 ### strike magazine stl (editorial design, design extra, 2025 to 2026)
-- see experience above. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
+- see experience above. made in indesign and photoshop. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
 
 ### sleep mode (design extra, 2026)
 - a redesign of ios standby mode that wakes you gently, inspired by the korean water clock. final project for visual principles of the screen. solo project, made with figma and claude code.
