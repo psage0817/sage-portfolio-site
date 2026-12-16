@@ -11,7 +11,6 @@
 - has a dog named mocha (9) who lives with sage's family in san diego.
 - in sage's words: "my current favorite project is sens synth, a synth you play in american sign language that i made for my a cappella group, sensasians. i am also pretty happy about this website, although it is constantly updating." (more on sens synth under projects below: https://sagepark.design/sens-synth.html)
 - upcoming projects:
-    - an app for people with small kitchens and small budgets that uses a rewarding system to help them cook heartier, more nutritious meals. it will build off of existing habits such as texting and sending pictures.
     - software that helps people with early onset dementia who experience fading memory and spatial disorientation. the plan is to extend it to a mobile app, an apple watch interface and a meta glasses interface.
 - personal branding (the fish logo), in sage's words: "i've used betta fish as a motif for myself in a lot of my past fine arts work, because i thought that the imagery of fish swimming in between seas was very similar to me being in the 'in-between' very often. in-between cultures, in-between very different interests, and now i'm in-between being a student and being a design professional. my initials are s.park, which sounds a lot like the word 'spark'. this is why the fish tail is a firework!"
 - favorite parts of design, in sage's words: "ideation and prototyping. the beginning and end stages of a project. ideation requires me to be as open minded and optimistic about my project as possible, and the visuals of the product will ultimately have to support and prove the idea that was initially had. this is what keeps the design process super exciting for me."
@@ -94,6 +93,19 @@
 - what's next: a separate version without the sensasians theming that's just free play, so it stands on its own, and more sound options so it becomes more of an instrument.
 - there's an easter egg: face tracking puts panda ears on you, and making a heart with your hands fills the screen with pandas.
 - page (with the app running live): https://sagepark.design/sens-synth.html
+
+### kitchenette (ux design case study, 2026)
+- a kitchen buddy you text like a friend, that makes the meals you already cook a little heartier. a solo capstone; sage did the research and design.
+- class: design 2258, interaction design: health and wellness, november to december 2026. the brief was "design for someone you love." only one feature had to be prototyped, so most of the time went into research and choosing which moment that feature should be. tools: figma, illustrator, claude.
+- who it's for: a close friend of sage's with a very sensitive stomach. oily, salty, heavily sauced or meat-heavy food makes her sick, and campus food has made her sick more than once, so most nights she cooks the same simple soup in her dorm room. on the page she's called "my friend" or p1. don't give her a name.
+- research: three interviews (her, a friend she texts photos of her soups to, and a friend who takes her out to eat, about 21 to 23 minutes each) and a look inside her dorm fridge. sage wrote down seven assumptions beforehand, and five were wrong: she doesn't go to bed hungry (she forces three meals a day), when she skips food it's mostly stress, not a lack of safe food, she can cook more than microwave food, and she checks ingredients almost every time and still gets sick.
+- insight: "just because something is safe, doesn't mean it's of high nutrition." the problem wasn't finding safe food on campus, it was that the safe food she makes isn't filling. the question went from "how might we help college students with sensitive stomachs find food on campus that is safe, nutritious and enjoyable?" to "how might we make the meals she already cooks more filling, without asking her to change what she likes?"
+- the working feature: she texts kitchenette, an avocado buddy, a photo of the meal she just made. it suggests one small, gentle upgrade from what's already in her fridge, like stirring in an egg. when she makes it, the meal gets pinned to her fridge door, marked new. it builds on something she already does: texting photos of her soups to friends. decisions: one suggestion at a time, light upgrades only (no sauce or heavy meat), and it ends on the reward.
+- the rest of the app (designed, not prototyped): a kitchen tab where you scan your fridge once and it sorts things into fridge and pantry and shows what expires soon.
+- self-check against nielsen's heuristics: handles "match the real world" and "recognition over recall" well. not yet: visibility of system status (the fridge door relies on text, and adding to the kitchen has no confirmation) and user control (no way to fix a wrong guess or undo a pin).
+- what sage would test next: whether she still sends her meal on a stressful night, by playing kitchenette by hand for a week and comparing a calm week with an exam week.
+- next: use-soon reminders, a grocery list that refills the kitchen, sick-day recipes, decorations that unlock as she cooks, and adding friends to see each other's doors.
+- page: https://sagepark.design/kitchenette.html
 
 ### strike magazine stl (editorial design, design extra, 2025 to 2026)
 - see experience above. made in indesign and photoshop. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
