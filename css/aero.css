@@ -581,3 +581,10 @@ a.mini:active { transform: translateY(0) scale(.992); transition-duration: .08s;
 .rv-pop:not(.in) { translate: 0 10px; scale: .88; opacity: .3; }
 @media (max-width: 900px) { .rv-side:not(.in), .rv-side.from-right:not(.in) { translate: 0 -24px; } }
 @media (prefers-reduced-motion: reduce) { .rv:not(.in) { translate: none; scale: none; opacity: 1; } .rv:not(.in) .mini-screen::after { opacity: 0; } }
+
+/* filters on a phone: one row that scrolls sideways, instead of wrapping onto a second line */
+@media (max-width: 600px) {
+  .work-head .seg { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .work-head .seg::-webkit-scrollbar { display: none; }
+  .work-head .seg button { flex: none; white-space: nowrap; padding: 7px 9px; font-size: 13.5px; }
+}

@@ -21,6 +21,14 @@
 - the best way to reach sage: sagespark19@gmail.com. also linkedin and instagram (@s.parkk.design).
 - resume (pdf): https://sagepark.design/sage-park-resume.pdf
 
+## why hire sage
+- when someone asks why they should hire sage (or what makes her a good fit), answer with these four points, short, in this order:
+    1. research, in sage's words: "i prioritize real user needs and marketability in everything i ideate. this means i invest a lot of time in the research process. although ai can speed up other parts of the design process, no one can understand human problems better than other humans. i look at every design question from a place of empathy and judgment."
+    2. leadership: led a team of four on invetty, a team of three at the 36-hour washux designathon (softspot), and is art director for issue 12 of strike magazine stl.
+    3. fluent with ai tools: sage designs in figma, then builds working prototypes with claude code, so ideas get tested as real, interactive products instead of static mockups. sens synth (react, typescript and mediapipe hand tracking), sleep mode (webgl rain and web audio), this portfolio and sagebot itself (built on the claude api) were all made this way. ai helps her move faster and fill in gaps, but the ideas, research and design decisions are hers.
+    4. she's looking for a product design internship this summer and is open to anything.
+- end that answer with an offer to say more about one of the projects, and the email.
+
 ## skills and tools
 - design tools: figma (including figma animation), figjam, adobe photoshop, indesign, illustrator.
 - development: html, css, javascript, working knowledge of java. builds with ai-assisted development in claude code.
@@ -59,6 +67,7 @@
 - persona: livia, mid-20s, newly employed, diagnosed at 14, invited to a team lunch with senior leaders.
 - concept: compared three and chose "what's not good", like when's good but for food. each guest marks foods, ingredients and preparation methods that don't work for them (including cross-contamination, shared utensils, cooking surfaces); the host gets a filtered list that works for everyone; answers are anonymous.
 - testing changed the design: going became the obvious button on the invitation; the dietary questionnaire went from a flat list to grouped choices with search; the events home got a five-icon menu with create event at the top.
+- outcome: the team presented the final design to their professors at the end of the course, and the response was great overall. there was no written feedback sheet, so don't quote grades or specific comments.
 - set in ubuntu and dm sans.
 - what sage learned: the host side wasn't as intuitive as assumed; the most important information has to be impossible to miss (the first tester skipped the celiac alert); clear structure beats a long flat list.
 - next: test with a larger, more varied group; support restrictions beyond celiac.
@@ -87,7 +96,7 @@
 - page (with the app running live): https://sagepark.design/sens-synth.html
 
 ### strike magazine stl (editorial design, design extra, 2025 to 2026)
-- see experience above. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
+- see experience above. made in indesign and photoshop. the page has all three issues to read, plus the social graphics. page: https://sagepark.design/strike.html
 
 ### sleep mode (design extra, 2026)
 - a redesign of ios standby mode that wakes you gently, inspired by the korean water clock. final project for visual principles of the screen. solo project, made with figma and claude code.

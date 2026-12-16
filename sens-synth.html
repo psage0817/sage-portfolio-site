@@ -61,7 +61,7 @@
           </div>
           <div class="hero-copy">
             <div class="title-row"><h1>sens synth</h1><img class="panda" src="img/sens/panda.webp" alt="The Sensasians panda" width="256" height="256"></div>
-            <p class="sub">a synth you play in american sign language. your webcam follows both hands, and the letters a to g become chords.</p>
+            <p class="sub">a synth you play in american sign language. your webcam follows both hands, and the letters A to G become chords.</p>
           </div>
         </div>
       </div>
@@ -87,7 +87,7 @@
         <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div>
         <div class="memo-body">
           <h2 class="memo-h">sens synth</h2>
-          <dl><dt>what</dt><dd>webcam hand tracking synth and passion project</dd><dt>for</dt><dd>WashU Sensasians</dd><dt>my role</dt><dd>design and code</dd><dt>made with</dt><dd>Figma, React, TypeScript, Claude Code</dd><dt>hand tracking</dt><dd>MediaPipe Hand Landmarker, 21 points per hand</dd><dt>runs</dt><dd>in the browser; the camera never leaves your laptop</dd><dt>year</dt><dd>2026</dd></dl>
+          <dl><dt>what</dt><dd>webcam hand tracking synth and passion project</dd><dt>for</dt><dd>WashU Sensasians</dd><dt>my role</dt><dd>solo, design and code</dd><dt>tools</dt><dd>Figma, React, TypeScript, Claude Code</dd><dt>hand tracking</dt><dd>MediaPipe Hand Landmarker, 21 points per hand</dd><dt>runs</dt><dd>in the browser; the camera never leaves your laptop</dd><dt>year</dt><dd>2026</dd></dl>
           <a class="try-link" href="https://psage0817.github.io/sens-synth/" target="_blank" rel="noopener">try it out<span class="sr-only"> (opens sens synth in a new tab)</span></a>
         </div>
       </div>
@@ -106,8 +106,8 @@
         </ol>
       </div>
       <div class="asl-notes">
-        <div><h3>the sign is the note</h3><p>the letters a to g already name the notes, so there’s nothing new to memorize. sign a and you hear a.</p></div>
-        <div><h3>the real handshapes</h3><p>the app reads letters the way they’re fingerspelled, not a simplified version made easier for a camera. i tuned it on about 11,000 photos of real hands signing a to g.</p></div>
+        <div><h3>the sign is the note</h3><p>the letters A to G already name the notes, so there’s nothing new to memorize. sign A and you hear A.</p></div>
+        <div><h3>the real handshapes</h3><p>the app reads letters the way they’re fingerspelled, not a simplified version made easier for a camera. i tuned it on about 11,000 photos of real hands signing A to G.</p></div>
       </div>
     </div>
   </section>
@@ -115,10 +115,10 @@
   <section class="sec" id="s-track" data-name="hand tracking" data-icon="camera" aria-labelledby="h-track">
     <div class="col">
       <h2 id="h-track">how it sees your hands</h2>
-      <p>mediapipe’s hand landmarker finds 21 points on each hand, on every camera frame, right in the browser. it doesn’t know what a d or a major chord is. that part is mine: rules that read those points and decide what you meant.</p>
+      <p>mediapipe’s hand landmarker finds 21 points on each hand, on every camera frame, right in the browser. it doesn’t know what a D or a major chord is. that part is mine: rules that read those points and decide what you meant.</p>
     </div>
     <div class="track chrome">
-      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">hand landmarker · reading a d</span></div>
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">hand landmarker · reading a D</span></div>
       <div class="track-body">
         <div class="screen track-screen">
           <svg class="skel" viewBox="64 66 162 292" role="img" aria-label="The 21 hand landmarks for the letter D: the index finger points up, the other fingers curl, and the thumb tip touches the middle fingertip">
@@ -133,7 +133,7 @@
           </svg>
         </div>
         <div class="track-copy">
-          <p>a d, as the app reads it: the index finger reaches well past its knuckle, and the thumb tip touches the middle finger. the other fingers can do what they like, because people don’t curl them the same way.</p>
+          <p>a D, as the app reads it: the index finger reaches well past its knuckle, and the thumb tip touches the middle finger. the other fingers can do what they like, because people don’t curl them the same way.</p>
           <ul class="legend">
             <li><b>8</b><span>the index tip, past its knuckle</span></li>
             <li><b>4 + 12</b><span>the thumb tip touching the middle finger</span></li>
@@ -158,8 +158,8 @@
       <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
       <div class="np-paper">
         <ol class="log">
-          <li><h3>letters that look alike</h3><p>seen flat, d and g are both one finger out. the app tells them apart by the thumb: touching the middle finger is a d, lying along the index is a g. a and e are both closed hands, so it checks where the thumb is: beside the index for a, tucked under the fingers for e.</p></li>
-          <li><h3>chords that flicker on the way</h3><p>going from c to g, your fingers pass through other letters for a frame or two, and those used to sound. now the app watches how fast your fingers move against your palm, holds the chord while they’re moving, and only changes once both hands have settled, about a tenth of a second later.</p></li>
+          <li><h3>letters that look alike</h3><p>seen flat, D and G are both one finger out. the app tells them apart by the thumb: touching the middle finger is a D, lying along the index is a G. A and E are both closed hands, so it checks where the thumb is: beside the index for A, tucked under the fingers for E.</p></li>
+          <li><h3>chords that flicker on the way</h3><p>going from C to G, your fingers pass through other letters for a frame or two, and those used to sound. now the app watches how fast your fingers move against your palm, holds the chord while they’re moving, and only changes once both hands have settled, about a tenth of a second later.</p></li>
           <li><h3>counting, not exact shapes</h3><p>the right hand counts raised fingers, so a bent ring finger or spread fingers still read right. a finger halfway up keeps the last chord until it decides. a fist with the thumb out is a minor 7th.</p></li>
           <li><h3>sharps and flats without flicker</h3><p>lean your right hand about 25 degrees for a sharp or a flat. to undo it you have to come back past 14 degrees, so a hand resting near the line doesn’t flip between the two.</p></li>
           <li><h3>a click you can trust</h3><p>pinching your thumb and index finger clicks, because fingertips touching is easy for a webcam to see and pushing toward the screen isn’t. the pinch has to hold for three frames, so a glitch can’t click, and the cursor is smoothed so it’s steady when you move slowly and keeps up when you move fast.</p></li>
@@ -261,13 +261,13 @@
   </section>
 
   <!-- up next -->
-  <a class="upnext chrome" href="sleep-mode.html">
+  <a class="upnext chrome" href="softspot.html">
     <span class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">up next · s.park media player</span></span>
     <span class="upnext-bar">
       <span class="orb big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      <img src="img/wake/icon.webp" alt="" width="120" height="120">
-      <span class="upnext-t"><b>sleep mode</b><span>design extra</span></span>
-      <span class="back">see the project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <img src="img/softspot/icon.webp" alt="" width="512" height="512">
+      <span class="upnext-t"><b>softspot</b><span>a shared pet journal for families caring for an aging dog</span></span>
+      <span class="back">read the case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </span>
   </a>
 </main>
@@ -352,8 +352,8 @@
   window.SPMenu = [
     { label: 'work', key: 'w', icon: 'folder', sub: [
       { label: 'invetty', icon: 'img:img/invetty-logo.webp', href: 'invetty.html', note: 'case study' },
-      { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
       { label: 'sens synth', icon: 'img:img/sens/panda.webp', href: '#top', current: true },
+      { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
       'sep',
       { label: 'sleep mode', icon: 'img:img/wake/icon.webp', href: 'sleep-mode.html', note: 'design extra' },
       { label: 'strike magazine stl', icon: 'img:img/strike/social/avatar.webp', href: 'strike.html', note: 'design extra' },
