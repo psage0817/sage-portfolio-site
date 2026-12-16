@@ -1,0 +1,81 @@
+/* kit.css: the kitchenette case study, on top of aero.css, case.css, softspot.css and sens.css.
+   It borrows softspot's windows (notepad, photos, contacts, screens) and adds the assumptions list, the insight and the step strip. */
+
+/* ---------- the hero: the Figma prototype in a phone, on black, or the cover ---------- */
+.kt-hero { position: relative; display: block; padding: 0; background: #000; overflow: hidden; }
+.kt-hero video { object-fit: contain; }
+.title-row img.kt-icon { border-radius: 22%; box-shadow: 0 6px 16px -6px rgba(40, 70, 20, .45); }
+
+/* ---------- overview: the facts, her soup, the brief ---------- */
+.kt-overview { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: center; }
+.kt-overview > .memo { grid-column: 1 / 6; grid-row: 1; margin: 0; transform: none; align-self: start; }
+.kt-overview > .notepad { grid-column: 6 / 13; grid-row: 1; align-self: start; }
+.kt-overview .np-paper p:last-child, .kt-assume .np-paper > :last-child { margin-bottom: 0; }
+
+/* ---------- research: three contacts, then her fridge and what i saw ---------- */
+.kt-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; align-items: start; }
+.kt-people .contact-card h3 { font-size: 19px; }
+.kt-people .contact-card .meta { font-size: 14px; }
+.kt-people .contact-card .bubble { font-size: 15px; max-width: 100%; }
+.av.k1 { background: linear-gradient(180deg, #9CCB6B, #5E9A2E); }
+.av.k2 { background: linear-gradient(180deg, #F2C27A, #D48E2E); }
+.av.k3 { background: linear-gradient(180deg, #F3A49A, #D4655A); }
+.kt-seen { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; margin-top: 48px; }
+.kt-seen > .memo { grid-column: 3 / 11; grid-row: 1; margin: 0; transform: none; }
+
+/* ---------- what i got wrong: seven verdicts (a list, or a table) ---------- */
+.kt-assume { margin-top: 28px; }
+.verdicts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 44px); }
+.verdicts li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid color-mix(in oklab, var(--paper-2) 20%, transparent); }
+.verdicts li:nth-child(-n+2) { border-top: 0; padding-top: 2px; }
+.verdicts .v { font-size: 14px; font-weight: 600; padding-top: 2px; }
+.verdicts .no .v { color: #C2412F; }
+.verdicts .yes .v { color: #4D8A22; }
+:root[data-theme="night"] .verdicts .no .v { color: #F08A78; }
+:root[data-theme="night"] .verdicts .yes .v { color: #9CD06A; }
+.verdicts h3 { margin: 0 0 3px; font-size: 16.5px; font-weight: 600; color: var(--paper-ink); }
+.np-paper .verdicts p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* ---------- the insight: one big line, then the question before and after ---------- */
+.sec > .col > p.kt-big { margin: 0 0 20px; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
+.kt-hmw { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; margin-top: 40px; }
+.kt-hmw .memo { grid-column: auto; grid-row: auto; margin: 0; transform: none; }
+.kt-hmw .memo:first-child .memo-lead { color: var(--paper-2); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--paper-2) 60%, transparent); text-decoration-thickness: 1px; }
+.kt-arrow { justify-self: center; width: 26px; height: 12px; background: var(--ink-2); opacity: .6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h23M18 1l5 5-5 5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h23M18 1l5 5-5 5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---------- the concept ---------- */
+.kt-why { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.kt-why li { color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.kt-why b { color: var(--ink); font-weight: 600; }
+@media (min-width: 901px) { .made-row.six .screens img { flex: 1 1 0; width: auto; min-width: 0; } }
+
+/* ---------- the working feature: eight steps, or the prototype playing ---------- */
+  box-shadow: 0 22px 34px -20px rgba(60, 40, 20, .45), 0 3px 8px -3px rgba(60, 40, 20, .2), 0 0 0 .5px rgba(60, 40, 20, .12); transition: transform .25s var(--ease-out); }
+.kt-demo { display: block; max-width: 520px; margin: 36px auto 0; }
+.kt-demo-screen { margin: 0 10px 10px; aspect-ratio: 1252 / 1660; background: #000; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--screen-rim); }
+.kt-demo-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kt-flow { margin-top: 56px; }
+
+/* ---------- checking my own work ---------- */
+.kt-check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; align-items: start; }
+.kt-check .memo { grid-column: auto; grid-row: auto; margin: 0; transform: none; }
+.kt-check .nlist li h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 600; color: var(--paper-ink); }
+.kt-check .nlist li p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--paper-2); }
+.kt-check .nlist li b { color: var(--paper-ink); font-weight: 600; }
+
+/* short version: the parts a recruiter can skip */
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .kt-overview, .kt-seen { display: flex; flex-direction: column; gap: 24px; }
+  .kt-overview > .notepad { margin: 0; }
+  .kt-seen > .memo { margin: 0; transform: none; }
+  .kt-people { grid-template-columns: 1fr; }
+  .verdicts { grid-template-columns: 1fr; }
+  .verdicts li:nth-child(2) { border-top: 1px solid color-mix(in oklab, var(--paper-2) 20%, transparent); padding-top: 14px; }
+  .kt-hmw { grid-template-columns: 1fr; gap: 0; }
+  .kt-arrow { transform: rotate(90deg); margin: 14px 0; }
+  .kt-check { grid-template-columns: 1fr; }
+}

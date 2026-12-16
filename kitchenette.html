@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kitchenette</title>
+<meta name="description" content="kitchenette: a kitchen buddy you text like a friend, that makes the meals you already cook a little heartier. A solo capstone by Sage Park, designed for a close friend with a sensitive stomach.">
+<script>
+  // Apple devices get SF Pro, their system font; everything else gets Satoshi
+  try { if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || /iPhone|iPad|Macintosh/.test(navigator.userAgent)) document.documentElement.classList.add('apple'); } catch (e) {}
+</script>
+<script>
+  // day or night: what the window on the home page showed in the last few hours, otherwise this device's clock
+  (function () {
+    var th = null;
+    try { var o = JSON.parse(localStorage.getItem('sp-theme')); if (o && Date.now() - o.t < 6 * 3600e3) th = o.v; } catch (e) {}
+    if (!th) { var h = new Date().getHours(); th = h >= 19 || h < 6 ? 'night' : 'day'; }
+    document.documentElement.setAttribute('data-theme', th);
+  })();
+</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<!-- Satoshi, from Fontshare (free for personal and commercial use) -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="stylesheet" href="css/softspot.css">
+<link rel="stylesheet" href="css/sens.css">
+<link rel="stylesheet" href="css/kit.css">
+<!-- Vercel Web Analytics -->
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body>
+
+<div class="desk" id="top">
+  <div class="wrap">
+    <section class="case-player chrome" aria-label="kitchenette">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">kitchenette · s.park media player</span></div>
+      <div class="menubar">
+        <nav aria-label="Main"><a href="index.html#work">work</a><a href="about.html">about</a><a href="#contact">contact</a><button type="button" class="nav-ask" data-ask hidden>ask<span class="wide-only"> sage</span></button></nav>
+        <a class="back" href="index.html#work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>all work</a>
+      </div>
+      <!-- the whole Figma prototype recording (kitchen tab, then the chat feature). It plays muted on its own; it has no sound -->
+      <div class="screen case-screen kt-hero">
+        <video data-hero-video src="video/kit-full.mp4" poster="img/kit/full-poster.webp" muted loop playsinline preload="metadata" aria-label="The kitchenette prototype: scanning the fridge, seeing what’s inside, then texting kitchenette a photo of tonight’s meal, getting one gentle upgrade and pinning it to the fridge door"></video>
+      </div>
+      <div class="transport">
+        <div class="seek">
+          <span class="lbl" data-cur>0:00</span>
+          <input class="range" type="range" min="0" max="1000" step="1" value="0" data-vseek aria-label="Seek the recording">
+          <span class="lbl" data-dur>0:27</span>
+        </div>
+        <div class="deck">
+          <div class="btns">
+            <button class="orb" type="button" data-vrestart aria-label="Play the recording from the start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+            <button class="orb big" type="button" data-vplay aria-pressed="false" aria-label="Play or pause the recording"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          </div>
+          <div class="hero-copy">
+            <div class="title-row"><h1>kitchenette</h1><img class="kt-icon" src="img/kit/icon.webp" alt="The kitchenette avocado" width="256" height="256"></div>
+            <p class="sub">a kitchen buddy you text like a friend, that makes the meals you already cook a little heartier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="case-layout wrap">
+<aside class="side" data-title="kitchenette" data-sub="case study" aria-label="Project sections"></aside>
+<main class="case">
+  <section class="sec" id="s-intro" data-name="overview" data-icon="doc" aria-label="Overview">
+    <div class="kt-overview">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>overview</div>
+        <div class="memo-body">
+          <h2 class="memo-h">kitchenette</h2>
+          <dl><dt>what</dt><dd>solo capstone, one working feature</dd><dt>for</dt><dd>DESIGN 2258 - Interaction Design: Health and Wellness</dd><dt>my role</dt><dd>solo, research and design</dd><dt>when</dt><dd>November to December 2026</dd><dt>tools</dt><dd>Figma, Illustrator, Claude</dd></dl>
+        </div>
+      </div>
+      <div class="notepad chrome">
+        <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">brief.txt · s.park notepad</span></div>
+        <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+        <div class="np-paper">
+          <p class="np-label">the assignment</p>
+          <p class="np-big">design for someone you love.</p>
+          <p>i designed for a close friend. she has a very sensitive stomach: oily, salty, heavily sauced or meat-heavy food makes her sick, and campus food has made her sick more than once. so most nights she cooks the same simple soup in her dorm room.</p>
+          <p>it was a smaller project. we only had to prototype one feature, so i spent most of my time on research and on choosing which moment that one feature should be.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-research" data-name="research" data-icon="chat" aria-labelledby="h-research">
+    <div class="col">
+      <h2 id="h-research">what i heard</h2>
+      <p>three interviews and one look inside her dorm room. i talked to her, and to two friends who eat with her, because the people around her notice things she doesn’t.</p>
+    </div>
+    <div class="kt-people">
+      <div class="contact chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">P1 · contacts</span></div>
+        <div class="contact-card">
+          <span class="av big k1" aria-hidden="true">1</span>
+          <div><h3>P1</h3><p class="meta">the person i designed for · 23 min, call</p></div>
+          <blockquote class="bubble them">“I like my food very lightly seasoned and in small portions, but neither really exist on campus.”</blockquote>
+        </div>
+      </div>
+      <div class="contact chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">P2 · contacts</span></div>
+        <div class="contact-card">
+          <span class="av big k2" aria-hidden="true">2</span>
+          <div><h3>P2</h3><p class="meta">a friend she texts photos of her soups to · 21 min</p></div>
+          <blockquote class="bubble them">“The meals she cooks usually aren’t really of substance…”</blockquote>
+        </div>
+      </div>
+      <div class="contact chrome">
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">P3 · contacts</span></div>
+        <div class="contact-card">
+          <span class="av big k3" aria-hidden="true">3</span>
+          <div><h3>P3</h3><p class="meta">a friend who takes her out to eat · 22 min</p></div>
+          <blockquote class="bubble them">“I have seen her genuinely enjoy a slice of bread because it had funny looking holes in it.”</blockquote>
+        </div>
+      </div>
+    </div>
+    <div class="kt-seen">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>what i saw</div>
+        <div class="memo-body">
+          <p class="memo-lead">she made it sound like a full kitchen. it wasn’t.</p>
+          <p>she keeps noodles, soup ingredients and some produce, and restocks once or twice a month. but the soups she makes are very, very, very minimal, and not nearly as filling as she had made them out to be.</p>
+          <p>at the end of our call, without being asked, she brought up school stress: it makes her less hungry and her stomach worse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-assume" data-name="what i got wrong" data-icon="bulb" aria-labelledby="h-assume">
+    <div class="col">
+      <h2 id="h-assume">what i got wrong</h2>
+      <p>before the interviews i wrote down seven things i assumed. five of them turned out to be wrong.</p>
+    </div>
+    <div class="notepad chrome kt-assume">
+      <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">assumptions.txt · s.park notepad</span></div>
+      <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+      <div class="np-paper">
+        <ul class="verdicts">
+          <li class="no"><span class="v">wrong</span><div><h3>she often goes to bed hungry.</h3><p>she forces herself to eat three meals a day, and neither friend has seen her skip one.</p></div></li>
+          <li class="no"><span class="v">wrong</span><div><h3>when she doesn’t eat, it’s because nothing safe is around.</h3><p>stress is the main reason, then a busy schedule and the cost of food.</p></div></li>
+          <li class="no"><span class="v">wrong</span><div><h3>in a dorm, she can only cook in the microwave.</h3><p>she keeps noodles, soup ingredients and produce, and friends buy her groceries for her soups.</p></div></li>
+          <li class="no"><span class="v">wrong</span><div><h3>she gets sick because she doesn’t know what’s in her food.</h3><p>she checks the ingredients “almost every time” and still gets sick.</p></div></li>
+          <li class="no"><span class="v">wrong</span><div><h3>after a bad reaction, she stops eating there.</h3><p>she still gets lunch from the same places, probably because she has so few options.</p></div></li>
+          <li class="yes"><span class="v">right</span><div><h3>food poisoning shapes where she eats.</h3><p>it has happened several times, and she avoids most dining stations.</p></div></li>
+          <li class="yes"><span class="v">right</span><div><h3>eating with friends makes food less stressful.</h3><p>they have a good time trying new food and talking.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-insight" data-name="the insight" data-icon="star" aria-labelledby="h-insight">
+    <div class="col">
+      <h2 class="sr-only" id="h-insight">the insight</h2>
+      <p class="kt-big">just because something is safe, doesn’t mean it’s of high nutrition.</p>
+      <p>she thinks her meals are “good enough” because they don’t make her sick, while the friends who see them worry they aren’t “of substance.” and effort isn’t what’s missing: she already checks menus and forces three meals a day. so the real problem wasn’t finding safe food on campus. it was that the safe food she makes isn’t filling.</p>
+    </div>
+    <div class="kt-hmw">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>where i started</div>
+        <div class="memo-body"><p class="memo-lead">how might we help college students with sensitive stomachs find food on campus that is safe, nutritious and enjoyable?</p></div>
+      </div>
+      <span class="kt-arrow" aria-hidden="true"></span>
+      <div class="memo kt-hmw-new">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>where research took it</div>
+        <div class="memo-body"><p class="memo-lead">how might we make the meals she already cooks more filling, without asking her to change what she likes?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-concept" data-name="the concept" data-icon="phones" aria-labelledby="h-concept">
+    <div class="col">
+      <h2 id="h-concept">a kitchen buddy you text like a friend</h2>
+      <p>she texts kitchenette, an avocado buddy, a photo of the meal she just made. it suggests one small, gentle upgrade from what’s already in her fridge, like stirring in an egg. when she makes it, the meal gets pinned to her fridge door.</p>
+    </div>
+    <div class="made">
+      <div class="made-row two">
+        <div class="made-t">
+          <h3>why this moment</h3>
+          <ul class="kt-why">
+            <li><b>it’s where the problem is.</b> her food is safe but not filling, so the most useful moment is when that meal is in front of her.</li>
+            <li><b>she already does it.</b> she photographs her soups and texts them to friends. kitchenette answers the way they do.</li>
+            <li><b>it fits her limits.</b> one upgrade, from her own fridge, in about a minute, with no new spending.</li>
+            <li><b>it rewards in her size.</b> a cheer and a spot on the fridge door. small joys are what she enjoys.</li>
+          </ul>
+        </div>
+        <div class="screens"><img src="img/kit/f4-knows.webp" alt="Kitchenette replies to her soup photo: miso onion soup? how about i tell you ways to make it yummier and healthier?" width="359" height="814" loading="lazy"><img src="img/kit/f5-upgrade.webp" alt="One upgrade card: stir in an egg, from the fridge, 1 minute, plus protein" width="362" height="814" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-feature" data-name="the working feature" data-icon="play" aria-labelledby="h-feature">
+    <div class="col">
+      <h2 id="h-feature">make tonight’s meal heartier, then pin it to the door</h2>
+      <p>this is the one feature i prototyped in Figma, from opening the chat to seeing her meal on the fridge door.</p>
+    </div>
+    <div class="viewer chrome kt-demo">
+      <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">prototype · s.park media player</span></div>
+      <div class="kt-demo-screen"><video data-clip src="video/kit-demo.mp4" poster="img/kit/demo-poster.webp" muted loop playsinline preload="none" aria-label="The Figma prototype: opening the chat, sending a photo of tonight’s meal, getting one gentle upgrade, then seeing it pinned to the fridge door"></video></div>
+    </div>
+    <div class="notepad chrome kt-flow">
+      <div class="titlebar"><span class="np-ico" aria-hidden="true"></span><span class="t">why-each-decision.txt · s.park notepad</span></div>
+      <div class="np-menu" aria-hidden="true"><span><u>f</u>ile</span><span><u>e</u>dit</span><span><u>s</u>earch</span><span><u>h</u>elp</span></div>
+      <div class="np-paper">
+        <ol class="log">
+          <li><h3>the camera is a quick detour</h3><p>tapping + opens the meal camera, and the shutter drops her back into the chat, like a phone’s own camera.</p></li>
+          <li><h3>the photo lands where friends would reply</h3><p>it keeps the feeling of texting a friend, not filling in a form.</p></li>
+          <li><h3>one suggestion at a time</h3><p>“yes pls” brings one upgrade card, so she’s never handed a list to decide from on a stressful night.</p></li>
+          <li><h3>light upgrades only</h3><p>an egg, not sauce or heavy meat, because oily, salty and meat-heavy food is what makes her sick.</p></li>
+          <li><h3>she sees the door before she leaves</h3><p>picking a decoration shows a preview, so the next screen isn’t a surprise.</p></li>
+          <li><h3>it ends on the reward</h3><p>“view updated door” goes straight to her meal on the fridge, marked NEW!</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-kitchen" data-name="the kitchen" data-icon="folder" aria-labelledby="h-kitchen">
+    <div class="col">
+      <h2 id="h-kitchen">the rest of the kitchen</h2>
+      <p>the kitchen tab knows what she has: scan the fridge once, and kitchenette sorts it into fridge and pantry, and pulls out what expires soon. these screens show where the app goes next; only the chat feature works in the prototype.</p>
+    </div>
+    <div class="made">
+      <div class="made-row six">
+        <div class="screens"><img src="img/kit/k1-welcome.webp" alt="The fridge door on a first visit, with a tap the door to open note" width="490" height="1094" loading="lazy"><img src="img/kit/k2-empty.webp" alt="An empty kitchen, asking her to scan the fridge or pantry" width="487" height="1094" loading="lazy"><img src="img/kit/k3-scan.webp" alt="The fridge scan, with yogurt, miso, bouillon and a tomato labelled" width="484" height="1094" loading="lazy"><img src="img/kit/k4-results.webp" alt="Scan results, with unsure items marked with a question mark" width="487" height="1094" loading="lazy"><img src="img/kit/k5-nudge.webp" alt="The fridge door nudging her: i’m feeling hungry… are you?" width="487" height="1094" loading="lazy"><img src="img/kit/k6-inside.webp" alt="Inside the fridge: fridge and pantry shelves, and yogurt and pork belly expiring soon" width="490" height="1094" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-check" data-name="self-check" data-icon="view" aria-labelledby="h-check">
+    <div class="col">
+      <h2 id="h-check">checking my own work</h2>
+      <p>i judged the prototype against Nielsen’s usability heuristics, and wrote down where it falls short.</p>
+    </div>
+    <div class="kt-check">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>handled well</div>
+        <div class="memo-body">
+          <ul class="nlist">
+            <li><h3>matches the real world</h3><p>the kitchen is a real fridge: a door with magnets, tape and a to-do note, and fridge and pantry shelves inside. the chat talks the way her friends text (“yes pls”, “so proud of you.”).</p></li>
+            <li><h3>recognition over recall</h3><p>she never has to remember what she owns. replies, decorations and scan results are all tappable, and “expiring soon” shows what to use first.</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>not yet</div>
+        <div class="memo-body">
+          <ul class="nlist">
+            <li><h3>visibility of system status</h3><p>text is still doing the work on the fridge door, and “add to kitchen” has no confirmation. <b>next:</b> handles you can grab, a swinging door, a typing indicator and an “added 6 items” message.</p></li>
+            <li><h3>user control and freedom</h3><p>if kitchenette guesses the meal wrong, she can’t fix it, and a pinned meal or a scan can’t be undone. <b>next:</b> a “not quite” reply, an undo after pinning, and edit options that are always there.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-reflect" data-name="reflection" data-icon="star" aria-labelledby="h-reflect">
+    <div class="col">
+      <h2 id="h-reflect">looking back</h2>
+    </div>
+    <div class="reflect">
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>what i’d test next</div>
+        <div class="memo-body">
+          <p class="memo-lead">will she still send kitchenette her meal on a stressful night?</p>
+          <p>stress takes her appetite. if she only opens kitchenette on calm days, it misses the nights that matter most. so for one week, i’d play kitchenette myself from a real phone and reply to the meal photos she sends, then compare a calm week with an exam week: how many meals she sends, how many upgrades she makes, and which nights she goes quiet.</p>
+        </div>
+      </div>
+      <div class="memo">
+        <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>the rest of the app</div>
+        <div class="memo-body">
+          <ul class="checklist">
+            <li><input type="checkbox" id="next-1"><label for="next-1"><span class="ck-t">use-soon reminders</span><span class="ck-sub">a nudge when something in the fridge is about to expire</span></label></li>
+            <li><input type="checkbox" id="next-2"><label for="next-2"><span class="ck-t">a grocery list that refills the kitchen</span><span class="ck-sub">anything she checks off goes straight into her fridge</span></label></li>
+            <li><input type="checkbox" id="next-3"><label for="next-3"><span class="ck-t">sick-day recipes</span><span class="ck-sub">one or two steps, for when she has no energy to cook</span></label></li>
+            <li><input type="checkbox" id="next-4"><label for="next-4"><span class="ck-t">decorations that unlock as she cooks</span><span class="ck-sub">the fridge door slowly becomes a scrapbook of meals</span></label></li>
+            <li><input type="checkbox" id="next-5"><label for="next-5"><span class="ck-t">add friends</span><span class="ck-sub">see each other’s doors, and plan meals together</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- up next -->
+  <a class="upnext chrome" href="softspot.html">
+    <span class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">up next · s.park media player</span></span>
+    <span class="upnext-bar">
+      <span class="orb big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <img src="img/softspot/icon.webp" alt="" width="512" height="512">
+      <span class="upnext-t"><b>softspot</b><span>a shared pet journal for families caring for an aging dog</span></span>
+      <span class="back">read the case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+</main>
+</div>
+
+  <section class="lobby wrap" id="contact" aria-labelledby="hi-title">
+    <h2 class="sr-only" id="hi-title">let’s say hi</h2>
+    <div class="hi-grid">
+      <!-- a paint window: "let's say hi" is written on in my handwriting, then anyone can draw on it -->
+      <div class="paint chrome" data-paint>
+        <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">untitled · s.park paint</span></div>
+        <div class="paint-body">
+          <div class="tools" role="toolbar" aria-label="Drawing tools"><button class="tool" type="button" data-tool="pencil" aria-pressed="true" aria-label="pencil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#F7C64A" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#F1D9B5" stroke="#9A6B0E" stroke-width=".9" stroke-linejoin="round"/><path d="M4 20l.5-1.9 1.4 1.4z" fill="#2B2B2B"/><path d="M14.4 6.2l3.4 3.4" stroke="#E07B8A" stroke-width="2.4"/></svg></button><button class="tool" type="button" data-tool="brush" aria-pressed="false" aria-label="brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 10.5 20 4a1.4 1.4 0 0 1 2 2l-6.5 6.5z" fill="#B07A45" stroke="#6E4520" stroke-width=".8"/><path d="M12.6 11.4l2 2-1.2 1.2-2-2z" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><path d="M11.2 12.8l2 2c-.6 2.9-2.8 5-6.9 5.4-.8.1-1.6-.3-1.3-.9 1.3-2.4 1.1-5.1 6.2-6.5z" fill="#1F3A93" stroke="#14275F" stroke-width=".7"/></svg></button><button class="tool" type="button" data-tool="spray" aria-pressed="false" aria-label="spray"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="9" width="8" height="12.5" rx="2" fill="#E0412F" stroke="#8E2117" stroke-width=".8"/><rect x="7.6" y="6" width="4.8" height="3.4" rx=".8" fill="#C3CCD5" stroke="#6F7C88" stroke-width=".7"/><rect x="6.6" y="12" width="6.8" height="4" fill="#fff" opacity=".85"/><g fill="#1F3A93"><circle cx="17" cy="5" r=".9"/><circle cx="19.5" cy="7" r=".9"/><circle cx="18" cy="9" r=".9"/><circle cx="20.5" cy="4" r=".7"/><circle cx="21" cy="9.6" r=".7"/></g></svg></button><button class="tool" type="button" data-tool="eraser" aria-pressed="false" aria-label="eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 15.4 13 6a1.8 1.8 0 0 1 2.5 0l4.4 4.4a1.8 1.8 0 0 1 0 2.5L12.8 20H8.2z" fill="#F5A9BE" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M3.6 15.4 8.2 20h4.6l2.1-2.1-6.6-6.6z" fill="#F2F4F7" stroke="#A8536B" stroke-width=".9" stroke-linejoin="round"/><path d="M8 20h12" stroke="#7C8088" stroke-width="1" stroke-linecap="round"/></svg></button><span class="gap" aria-hidden="true"></span><button class="tool" type="button" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H15a5 5 0 0 1 0 10h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 3.5 5.8 7l3.7 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tool" type="button" data-act="clear" aria-label="Clear the canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="#fff" stroke="#5E7C98" stroke-width=".9"/><path d="M14 3.5v4h4" fill="#E3EAF1" stroke="#5E7C98" stroke-width=".9" stroke-linejoin="round"/><path d="m9 12 5 5m0-5-5 5" stroke="#E0412F" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+          <div class="paper"><canvas aria-label="A drawing canvas with “let’s say hi” handwritten on it. Draw on it with your mouse or finger."></canvas></div>
+        </div>
+        <div class="palette" role="group" aria-label="Colours"><span class="cur" aria-hidden="true"><i></i></span><div class="swatches-row"><button class="sw" type="button" data-c="#1A1A1A" aria-label="black" aria-pressed="false"></button><button class="sw" type="button" data-c="#1F3A93" aria-label="ink blue" aria-pressed="true"></button><button class="sw" type="button" data-c="#1A9FDB" aria-label="sky blue" aria-pressed="false"></button><button class="sw" type="button" data-c="#5DB83D" aria-label="green" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFC93C" aria-label="yellow" aria-pressed="false"></button><button class="sw" type="button" data-c="#F2A33A" aria-label="orange" aria-pressed="false"></button><button class="sw" type="button" data-c="#E0412F" aria-label="red" aria-pressed="false"></button><button class="sw" type="button" data-c="#FFFFFF" aria-label="white" aria-pressed="false"></button><button class="sw" type="button" data-c="#7C8088" aria-label="grey" aria-pressed="false"></button><button class="sw" type="button" data-c="#8A5E34" aria-label="brown" aria-pressed="false"></button><button class="sw" type="button" data-c="#F5A9BE" aria-label="pink" aria-pressed="false"></button><button class="sw" type="button" data-c="#9DA8F5" aria-label="periwinkle" aria-pressed="false"></button><button class="sw" type="button" data-c="#9FE0C4" aria-label="mint" aria-pressed="false"></button><button class="sw" type="button" data-c="#9CD3EA" aria-label="pale blue" aria-pressed="false"></button></div></div>
+        <div class="statusbar"><span data-hint>pencil: drag to draw</span><span data-xy></span></div>
+      </div>
+      <div class="hi-side">
+        <div class="memo hi-memo">
+          <div class="memo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>contact</div>
+          <div class="memo-body">
+            <a class="email" href="mailto:sagespark19@gmail.com">sagespark19@gmail.com</a>
+            <div class="cta">
+              <a class="pill primary" href="mailto:sagespark19@gmail.com">email me</a>
+              <a class="pill" href="https://www.linkedin.com/in/sage-park-422842282/" target="_blank" rel="noopener">linkedin</a>
+              <a class="pill" href="#contact">instagram</a>
+            </div>
+          </div>
+        </div>
+        <!-- my playlist, as its own little player -->
+        <div class="np chrome">
+          <div class="titlebar"><span class="app-orb" aria-hidden="true"></span><span class="t">now playing · s.park media player</span></div>
+          <div class="np-body">
+            <div class="vinyl" aria-hidden="true"><div class="rec"></div><div class="arm"></div></div>
+            <div>
+              <strong class="pl-name">s.park record</strong>
+              <span class="pl-sub">21 songs · made for this site</span>
+            </div>
+          </div>
+          <div class="transport" data-juke aria-label="My playlist">
+            <div class="seek">
+              <span class="lbl" data-pl-time>0:00</span>
+              <div class="pl-bar" aria-hidden="true"><i></i></div>
+              <span class="lbl" data-pl-dur>0:30</span>
+            </div>
+            <div class="deck">
+              <div class="btns">
+                <button class="orb" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+                <button class="orb big" type="button" data-record aria-pressed="false" aria-label="Play or pause the playlist"><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+                <button class="orb" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 sage park</span>
+    <span>designed in figma, [built with claude code]</span>
+    <a href="#top">back to the top</a>
+  </div>
+</footer>
+
+<!-- the dock: prev / next part and your place in the case study -->
+<div class="dock chrome" aria-label="Case study progress">
+  <div class="btns">
+    <button class="orb" type="button" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="orb" type="button" data-step="1" aria-label="Next part"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5l10.5 7L4 19z"/></svg></button>
+  </div>
+  <div class="info"><span><b class="chapter" data-chapter>try it here</b></span><span class="pl-bar dock-bar" aria-hidden="true"><i data-progress></i></span></div>
+  <span class="count" data-count>1 / 6</span>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* the start menu: what's in it on this page */
+  window.SPMenu = [
+    { label: 'work', key: 'w', icon: 'folder', sub: [
+      { label: 'invetty', icon: 'img:img/invetty-logo.webp', href: 'invetty.html', note: 'case study' },
+      { label: 'sens synth', icon: 'img:img/sens/panda.webp', href: 'sens-synth.html', note: 'case study' },
+      { label: 'kitchenette', icon: 'img:img/kit/icon.webp', href: '#top', current: true },
+      { label: 'softspot', icon: 'img:img/softspot/icon.webp', href: 'softspot.html', note: 'case study' },
+      'sep',
+      { label: 'sleep mode', icon: 'img:img/wake/icon.webp', href: 'sleep-mode.html', note: 'design extra' },
+      { label: 'strike magazine stl', icon: 'img:img/strike/social/avatar.webp', href: 'strike.html', note: 'design extra' },
+      'sep',
+      { label: 'all work', icon: 'folder', href: 'index.html#work' } ] },
+    { label: 'this case study', key: 's', icon: 'doc', sub: [
+      { label: 'overview', icon: 'doc', href: '#s-intro' },
+      { label: 'research', icon: 'chat', href: '#s-research' },
+      { label: 'the insight', icon: 'star', href: '#s-insight' },
+      { label: 'the working feature', icon: 'play', href: '#s-feature' } ] },
+    { label: 'about', key: 'a', icon: 'person', href: 'about.html' },
+    { label: 'playlist', key: 'p', icon: 'music', href: '#contact' },
+    { label: 'contact', key: 'c', icon: 'mail', sub: [
+      { label: 'email me', icon: 'mail', href: 'mailto:sagespark19@gmail.com' },
+      { label: 'copy my email', icon: 'copy', action: 'copy-email' },
+      { label: 'linkedin', icon: 'case', href: 'https://www.linkedin.com/in/sage-park-422842282/', external: true },
+      { label: 'instagram', icon: 'camera', href: '#contact' } ] },
+    { label: 'ask sagebot', key: 'g', icon: 'chat', action: 'ask', note: 'ai' },
+    'sep',
+    { label: 'home', key: 'h', icon: 'home', href: 'index.html' },
+    { label: 'back to the top', key: 'b', icon: 'up', href: '#top' }
+  ];
+  window.SPMenuActions = {
+    'ask': function () { if (window.SPAsk) SPAsk.open(document.querySelector('.start-btn')); },
+    'copy-email': function () {
+      var t = function () { if (window.SP) SP.toast('copied sagespark19@gmail.com'); };
+      try { navigator.clipboard.writeText('sagespark19@gmail.com').then(t, function () { if (window.SP) SP.toast('sagespark19@gmail.com'); }); } catch (e) {}
+    }
+  };
+</script>
+<script src="js/ask.js"></script>
+<script src="js/startmenu.js"></script>
+<script src="js/sayhi.js"></script>
+<script src="js/aero.js"></script>
+<script src="js/player.js"></script>
+<script src="js/case.js"></script>
+<script src="js/kit.js"></script>
+</body>
+</html>

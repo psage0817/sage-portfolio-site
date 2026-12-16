@@ -12,6 +12,7 @@ The site is built around an old desktop media player. Every page is a window, th
 | `invetty.html` | invetty, an app for event guests to share dietary needs privately (case study) |
 | `softspot.html` | softspot, a pet journal made at the WashUX Designathon (case study) |
 | `sens-synth.html` | sens synth, a synth you play in ASL with MediaPipe hand tracking, with the real app running live in a window |
+| `kitchenette.html` | kitchenette, a kitchen buddy you text like a friend, made for a friend with a sensitive stomach (case study) |
 | `strike.html` | Strike Magazine STL, issues 10 to 12 and social graphics (design extra) |
 | `sleep-mode.html` | sleep mode, a redesign of iOS StandBy inspired by the Korean water clock (design extra), with the real app running in an iPhone frame |
 | `about.html` | About me, experience and education, photos, fine arts |
@@ -31,16 +32,17 @@ Then open http://localhost:8000.
 `css/aero.css` and the shared scripts (`startmenu.js`, `aero.js`, `player.js`) are used on every page, and `sayhi.js` on every page with the drawing window. Most pages also have their own stylesheet and script, for example `strike.html` uses `css/strike.css` and `js/strike.js`, and the home page uses `js/home.js`. The case studies and `sleep-mode.html` share `css/case.css` and `js/case.js`. `css/site.css` is left over from an older version and isn't used.
 
 ```
-css/       aero.css (shared), case.css, softspot.css, strike.css, about.css, sens.css (sens synth), wake.css (sleep mode), ask.css (the sagebot chat)
+css/       aero.css (shared), case.css, softspot.css, strike.css, about.css, sens.css (sens synth), kit.css (kitchenette), wake.css (sleep mode), ask.css (the sagebot chat)
 js/        shared: startmenu, aero, player, sayhi (the drawing window), ask (the sagebot chat)
            home: glass (the window view), sky, home
            case studies: case, invetty, softspot
            sens synth: sens
+           kitchenette: kit
            sleep mode: wake
            strike: strike, social
            about: about, etc, minidesk
 img/       images for each page, in folders by page
-video/     screen recordings for the case studies, sens synth and sleep mode
+video/     screen recordings for the case studies and sleep mode
 fonts/     the handwriting font
 chat/      sagebot's server and notes (see chat/README.md)
 ```
@@ -60,6 +62,8 @@ chat/      sagebot's server and notes (see chat/README.md)
 **Case studies.** Each `<section class="sec">` sets its name and icon in the side menu with `data-name` and `data-icon`.
 
 **sens synth.** The live app's address is `LIVE` in `js/sens.js` (and the links in `sens-synth.html`). The hero video is `video/sens-video.mp4`, the clips in "how you play" are `video/sens-letters.mp4`, `sens-picking.mp4` and `sens-hearts.mp4`, and the home card's clip is `video/sens-synth-loop.mp4`. The ASL hand drawings are in `img/sens/hands`. The hand landmark diagram is an inline SVG in the "how it sees your hands" section.
+
+**kitchenette.** The video at the top is the whole prototype recording, `video/kit-full.mp4`. The one in "the working feature" is `video/kit-demo.mp4`, the same recording starting from the tap on the chat tab. The screens are in `img/kit`, and the home card's picture is `img/kit/card.webp`.
 
 **Sleep mode.** The live app's address is `LIVE` in `js/wake.js` (and the links in `sleep-mode.html`). The hero video is `video/wake-room.mp4`, and the home card's clip is `video/room-loop.mp4`.
 
